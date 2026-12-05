@@ -13,3 +13,4 @@ backend/uploads/*
 assets/extracted/
 docs/
 scripts/
+*.zip
