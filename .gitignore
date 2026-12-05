@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vite
+.env
+.env.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+backend/uploads/*
+!backend/uploads/.gitkeep
+assets/extracted/
+docs/
+scripts/
