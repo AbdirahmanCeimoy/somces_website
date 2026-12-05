@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">
+  <rect width="200" height="80" fill="white"/>
+  <circle cx="40" cy="40" r="28" fill="#00AEEF"/>
+  <g fill="white" transform="translate(40,40)">
+    <circle r="3" cy="-12"/>
+    <rect x="-1.5" y="-8" width="3" height="16" rx="1"/>
+    <rect x="-12" y="-1.5" width="10" height="3" rx="1"/>
+    <rect x="2" y="-1.5" width="10" height="3" rx="1"/>
+    <circle r="2" cx="-8" cy="-10"/>
+    <circle r="2" cx="8" cy="-10"/>
+    <circle r="2" cx="-10" cy="8"/>
+    <circle r="2" cx="10" cy="8"/>
+    <path d="M-6,-6 L-2,-2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <path d="M6,-6 L2,-2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-6,6 L-2,2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <path d="M6,6 L2,2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="0" cy="14" rx="12" ry="5" fill="none" stroke="white" stroke-width="1.5"/>
+  </g>
+  <text x="80" y="35" font-family="Poppins,Helvetica,Arial,sans-serif" font-size="22" font-weight="bold" fill="#00AEEF">unicef</text>
+  <text x="80" y="55" font-family="Poppins,Helvetica,Arial,sans-serif" font-size="8" fill="#00AEEF" letter-spacing="1">for every child</text>
+</svg>
