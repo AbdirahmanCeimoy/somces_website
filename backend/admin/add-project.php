@@ -1,0 +1,147 @@
+<?php
+require_once 'layout.php';
+require_once __DIR__ . '/../config/db.php';
+
+$db = getDB();
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifyCsrf();
+    $title = trim($_POST['title'] ?? '');
+    $client = trim($_POST['client'] ?? '');
+    $year = trim($_POST['year'] ?? '');
+    $value = trim($_POST['value'] ?? '');
+    $category = $_POST['category'] ?? '';
+    $location = trim($_POST['location'] ?? '');
+    $summary = trim($_POST['summary'] ?? '');
+    $image = null;
+
+    if (!$title || !$client || !$category) {
+        $error = 'Title, Client and Category are required.';
+    } else {
+        if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+            $file = $_FILES['image'];
+            $allowed = ['image/jpeg', 'image/png', 'image/webp'];
+
+            if (in_array($file['type'], $allowed) && $file['size'] <= 5 * 1024 * 1024) {
+                $ext = match ($file['type']) {
+                    'image/jpeg' => '.jpeg',
+                    'image/png' => '.png',
+                    'image/webp' => '.webp',
+                };
+                $filename = uniqid('proj_') . $ext;
+                $uploadDir = __DIR__ . '/../uploads/';
+                if (move_uploaded_file($file['tmp_name'], $uploadDir . $filename)) {
+                    $image = '/backend/uploads/' . $filename;
+                }
+            } else {
+                $error = 'Image must be JPEG, PNG or WebP (max 5MB).';
+            }
+        }
+
+        if (!$error) {
+            $stmt = $db->prepare('INSERT INTO projects (title, client, year, value, category, location, summary, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+            $stmt->execute([$title, $client, $year ?: null, $value ?: null, $category, $location, $summary, $image]);
+            header('Location: projects.php?msg=added');
+            exit;
+        }
+    }
+}
+
+renderHeader('New Project');
+?>
+
+<div class="page-header">
+    <h1>New Project</h1>
+    <a href="projects.php" class="btn btn-secondary">&lsaquo; Back</a>
+</div>
+
+<?php if ($error): ?>
+    <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
+<?php endif; ?>
+
+<div class="card" style="padding:28px;">
+    <form method="POST" enctype="multipart/form-data">
+        <?= csrfField() ?>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="title">Title <span class="required">*</span></label>
+                <input type="text" id="title" name="title" class="form-control"
+                       value="<?= htmlspecialchars($_POST['title'] ?? '') ?>"
+                       placeholder="Official project name or contract title" required>
+            </div>
+            <div class="form-group">
+                <label for="client">Client <span class="required">*</span></label>
+                <input type="text" id="client" name="client" class="form-control"
+                       value="<?= htmlspecialchars($_POST['client'] ?? '') ?>"
+                       placeholder="Organization or company name" required>
+            </div>
+            <div class="form-group">
+                <label for="year">Year / Dates</label>
+                <input type="text" id="year" name="year" class="form-control"
+                       value="<?= htmlspecialchars($_POST['year'] ?? '') ?>"
+                       placeholder="Start and end dates or year">
+            </div>
+            <div class="form-group">
+                <label for="value">Contract Value (USD)</label>
+                <input type="text" id="value" name="value" class="form-control"
+                       value="<?= htmlspecialchars($_POST['value'] ?? '') ?>"
+                       placeholder="Total contract amount in USD">
+            </div>
+            <div class="form-group">
+                <label for="category">Category <span class="required">*</span></label>
+                <select id="category" name="category" class="form-control" required>
+                    <option value="">Select a project category</option>
+                    <?php
+                    $cats = ['Water', 'Buildings', 'Energy', 'Infrastructure', 'Health', 'Aviation', 'Flood'];
+                    foreach ($cats as $c):
+                        $sel = ($_POST['category'] ?? '') === $c ? 'selected' : '';
+                    ?>
+                        <option value="<?= $c ?>" <?= $sel ?>><?= $c ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" class="form-control"
+                       value="<?= htmlspecialchars($_POST['location'] ?? '') ?>"
+                       placeholder="City, region or district name">
+            </div>
+            <div class="form-group full-width">
+                <label for="summary">Summary</label>
+                <textarea id="summary" name="summary" class="form-control"
+                          placeholder="Describe the project scope, deliverables and objectives"><?= htmlspecialchars($_POST['summary'] ?? '') ?></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label>Project Image</label>
+                <div class="file-upload" onclick="document.getElementById('image').click()">
+                    <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
+                    <div class="upload-icon">📸</div>
+                    <p>Click to upload an image (JPEG, PNG, WebP — max 5MB)</p>
+                    <div class="file-preview" id="preview"></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:20px;">
+            <button type="submit" class="btn btn-primary">Save Project</button>
+            <a href="projects.php" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.getElementById('image').addEventListener('change', function(e) {
+    var file = e.target.files[0];
+    if (file) {
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+            document.getElementById('preview').innerHTML =
+                '<img src="' + ev.target.result + '" style="max-width:200px; border-radius:8px; margin-top:12px;">';
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+<?php renderFooter(); ?>
