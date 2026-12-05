@@ -1,0 +1,185 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { MapPin, Phone, Mail, Globe, Send, CheckCircle2 } from 'lucide-react'
+import { company } from '@/data/company'
+
+function PageHero() {
+  return (
+    <section className="relative isolate overflow-hidden pt-36 pb-16 lg:pt-44 lg:pb-24">
+      <div className="absolute inset-0 -z-10">
+        <img src="/images/team/design-review.jpeg" alt="" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-indigo/70 via-brand-indigo/60 to-brand-cyan/50" />
+      </div>
+      <div className="container-x text-white">
+        <div className="max-w-3xl">
+          <span className="chip-cyan border-white/20 bg-white/10 text-brand-cyan">Get in Touch</span>
+          <h1 className="heading-xl mt-5 text-white">
+            Let's build{' '}
+            <span className="text-brand-cyan">something lasting.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-white/70">
+            Tell us about your project — a borehole program, a residential tower, a solar irrigation
+            scheme, or an engineering assessment. Our team typically responds within one business day.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function Contact() {
+  const [sent, setSent] = useState(false)
+
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const name = String(data.get('name') ?? '')
+    const org = String(data.get('org') ?? '')
+    const subject = String(data.get('subject') ?? 'Project enquiry')
+    const message = String(data.get('message') ?? '')
+    const body = `From: ${name}${org ? ` (${org})` : ''}\n\n${message}`
+    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setSent(true)
+  }
+
+  return (
+    <>
+      <PageHero />
+
+      <section className="section bg-white">
+        <div className="container-x grid gap-10 lg:grid-cols-5">
+          {/* Form */}
+          <div className="lg:col-span-3">
+            <div className="rounded-3xl border border-black/5 bg-white p-8 sm:p-10">
+              <h2 className="heading-md text-ink">Tell us about your project</h2>
+              <p className="mt-2 text-ink-muted">
+                The more detail you share, the faster we can scope a response.
+              </p>
+
+              <form onSubmit={onSubmit} className="mt-8 grid gap-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Your name" name="name" required />
+                  <Field label="Organization" name="org" />
+                </div>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Email" type="email" name="email" required />
+                  <Field label="Phone" name="phone" />
+                </div>
+                <Field label="Subject" name="subject" />
+                <div>
+                  <label className="mb-1.5 block text-sm font-semibold text-ink-soft">Message</label>
+                  <textarea
+                    name="message"
+                    rows={5}
+                    required
+                    className="w-full resize-none rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20"
+                    placeholder="Tell us about scope, location, timeline..."
+                  />
+                </div>
+
+                <button type="submit" className="btn-primary mt-2 w-full justify-center sm:w-fit">
+                  {sent ? (
+                    <>
+                      <CheckCircle2 className="h-4 w-4" /> Message prepared — opening mail…
+                    </>
+                  ) : (
+                    <>
+                      Send message <Send className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+
+                <p className="text-xs text-ink-muted">
+                  Or email us directly at{' '}
+                  <a className="font-semibold text-brand-indigo" href={`mailto:${company.email}`}>
+                    {company.email}
+                  </a>
+                </p>
+              </form>
+            </div>
+          </div>
+
+          {/* Contact info */}
+          <div className="lg:col-span-2">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="rounded-3xl bg-brand-indigo-900 p-8 text-white"
+            >
+              <div>
+                <div className="chip-cyan border-white/20 bg-white/10 text-brand-cyan">
+                  Head Office
+                </div>
+                <h3 className="mt-4 font-display text-2xl font-bold">{company.name} HQ</h3>
+                <p className="mt-2 text-sm text-white/70">Mogadishu, Somalia</p>
+
+                <ul className="mt-8 space-y-5 text-sm">
+                  <li className="flex gap-3">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                    <span className="text-white/80">{company.address}</span>
+                  </li>
+                  {company.phones.map((p) => (
+                    <li key={p} className="flex gap-3">
+                      <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                      <a href={`tel:${p.replace(/\s+/g, '')}`} className="text-white/90 hover:text-white">
+                        {p}
+                      </a>
+                    </li>
+                  ))}
+                  <li className="flex gap-3">
+                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                    <a href={`mailto:${company.email}`} className="text-white/90 hover:text-white">
+                      {company.email}
+                    </a>
+                  </li>
+                  <li className="flex gap-3">
+                    <Globe className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                    <span className="text-white/90">{company.website}</span>
+                  </li>
+                </ul>
+              </div>
+            </motion.div>
+
+            <div className="mt-6 overflow-hidden rounded-3xl border border-black/5">
+              <iframe
+                title="SOMCES location"
+                src="https://www.google.com/maps?q=Makka+Al+Mukarama+Road,+Hodan+District,+Mogadishu&output=embed"
+                className="h-64 w-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function Field({
+  label,
+  name,
+  type = 'text',
+  required,
+}: {
+  label: string
+  name: string
+  type?: string
+  required?: boolean
+}) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-sm font-semibold text-ink-soft">
+        {label}
+        {required && <span className="ml-1 text-brand-cyan">*</span>}
+      </label>
+      <input
+        name={name}
+        type={type}
+        required={required}
+        className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20"
+      />
+    </div>
+  )
+}
