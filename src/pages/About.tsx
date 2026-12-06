@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Target, Compass, Award } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { FaBullseye, FaCompass, FaMedal, FaHandshake, FaLeaf, FaPeopleGroup, FaBriefcase } from 'react-icons/fa6'
 import SectionHeading from '@/components/SectionHeading'
 import { company, team } from '@/data/company'
 
@@ -11,14 +12,14 @@ function PageHero() {
         <img src="/images/team/meeting.jpeg" alt="" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-brand-indigo/70 via-brand-indigo/60 to-brand-cyan/50" />
       </div>
-      <div className="container-x text-white">
-        <div className="max-w-3xl">
+      <div className="container-x text-center text-white">
+        <div className="mx-auto max-w-3xl">
           <span className="chip-cyan border-white/20 bg-white/10 text-brand-cyan">About SOMCES</span>
           <h1 className="heading-xl mt-5 text-white">
             Founded in {company.founded}.{' '}
             <span className="text-brand-cyan">Still building the future.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/70">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
             {company.full} is a Mogadishu-based civil engineering and consultancy firm that
             brings together architects, structural, electrical, mechanical, geotechnical
             engineers, and quantity surveyors under one roof.
@@ -31,8 +32,8 @@ function PageHero() {
 
 function VisionMission() {
   const items = [
-    { icon: Target, kicker: 'Vision', body: company.vision },
-    { icon: Compass, kicker: 'Mission', body: company.mission },
+    { icon: FaBullseye, kicker: 'Vision', body: company.vision },
+    { icon: FaCompass, kicker: 'Mission', body: company.mission },
   ]
   return (
     <section className="section bg-white">
@@ -69,13 +70,19 @@ function CoreValues() {
   return (
     <section className="section bg-surface-alt">
       <div className="container-x">
-        <SectionHeading
-          kicker="Core Values"
-          title={<>Five commitments. <span className="text-gradient">Every project.</span></>}
-          subtitle="The non-negotiables that shape how SOMCES plans, resources and delivers every consultancy and construction assignment."
-        />
+        <div className="text-center">
+          <SectionHeading
+            align="center"
+            kicker="Core Values"
+            title={<>Five commitments. <span className="text-gradient">Every project.</span></>}
+            subtitle="The non-negotiables that shape how SOMCES plans, resources and delivers every consultancy and construction assignment."
+          />
+        </div>
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {company.coreValues.map((v, i) => (
+          {company.coreValues.map((v, i) => {
+            const valueIcons = [FaHandshake, FaMedal, FaLeaf, FaPeopleGroup, FaBriefcase]
+            const Icon = valueIcons[i] ?? FaMedal
+            return (
             <motion.div
               key={v.title}
               initial={{ opacity: 0, y: 16 }}
@@ -85,12 +92,13 @@ function CoreValues() {
               className="card group"
             >
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-indigo-50 text-brand-indigo transition-colors group-hover:bg-brand-indigo group-hover:text-white">
-                <Award className="h-5 w-5" />
+                <Icon className="h-5 w-5" />
               </div>
               <h3 className="mt-5 font-display text-xl font-bold text-ink">{v.title}</h3>
               <p className="mt-2 text-sm text-ink-muted">{v.body}</p>
             </motion.div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
@@ -101,11 +109,14 @@ function Team() {
   return (
     <section className="section bg-white">
       <div className="container-x">
-        <SectionHeading
-          kicker="Our Team"
-          title={<>Thirteen disciplines. <span className="text-gradient">One accountable team.</span></>}
-          subtitle="A lean, technically-led organizational structure that keeps senior engineers directly engaged in design quality and project supervision."
-        />
+        <div className="text-center">
+          <SectionHeading
+            align="center"
+            kicker="Our Team"
+            title={<>Thirteen disciplines. <span className="text-gradient">One accountable team.</span></>}
+            subtitle="A lean, technically-led organizational structure that keeps senior engineers directly engaged in design quality and project supervision."
+          />
+        </div>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((t, i) => (
             <motion.div
@@ -114,7 +125,7 @@ function Team() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: i * 0.03 }}
-              className="group flex items-start gap-4 rounded-2xl border border-black/5 bg-white p-5 transition-colors hover:border-brand-indigo/15"
+              className="group flex items-start gap-4 rounded-2xl border border-black/5 bg-white p-5 transition-all duration-300 hover:border-brand-indigo/15 hover:shadow-soft hover:-translate-y-0.5"
             >
               <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-indigo text-white font-display font-bold">
                 {t.role

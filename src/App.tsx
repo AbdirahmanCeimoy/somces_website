@@ -1,31 +1,57 @@
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import ScrollProgress from './components/ScrollProgress'
+import ScrollToTopButton from './components/ScrollToTopButton'
+import WhatsAppButton from './components/WhatsAppButton'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Projects from './pages/Projects'
 import Sectors from './pages/Sectors'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import ProjectDetail from './pages/ProjectDetail'
 
-export default function App() {
+function AnimatedRoutes() {
+  const location = useLocation()
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip">
-      <ScrollToTop />
-      <Navbar />
-      <main className="flex-1">
-        <Routes>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+      >
+        <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="/sectors" element={<Sectors />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Home />} />
         </Routes>
+      </motion.div>
+    </AnimatePresence>
+  )
+}
+
+export default function App() {
+  return (
+    <div className="flex min-h-screen flex-col overflow-x-clip">
+      <ScrollToTop />
+      <ScrollProgress />
+      <Navbar />
+      <main className="flex-1">
+        <AnimatedRoutes />
       </main>
       <Footer />
+      <ScrollToTopButton />
+      <WhatsAppButton />
     </div>
   )
 }

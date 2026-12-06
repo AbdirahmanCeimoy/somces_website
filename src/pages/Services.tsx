@@ -1,17 +1,18 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import {
-  ArrowRight,
-  CheckCircle2,
-  Building2, Droplets, Sun, Ruler, Waves, Plane, Milestone,
-  HeartPulse, Tent, ClipboardCheck,
-} from 'lucide-react'
+  FaBuilding, FaDroplet, FaSolarPanel, FaCompassDrafting, FaWater,
+  FaPlaneUp, FaRoad, FaHospital, FaCampground, FaClipboardCheck,
+  FaCircleCheck,
+} from 'react-icons/fa6'
 import SectionHeading from '@/components/SectionHeading'
 import { services } from '@/data/company'
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Building2, Droplets, Sun, Ruler, Waves, Plane, Milestone, HeartPulse, Tent, ClipboardCheck,
-  PenRuler: Ruler,
+  Building2: FaBuilding, Droplets: FaDroplet, Sun: FaSolarPanel, Ruler: FaCompassDrafting,
+  Waves: FaWater, Plane: FaPlaneUp, Milestone: FaRoad, HeartPulse: FaHospital,
+  Tent: FaCampground, ClipboardCheck: FaClipboardCheck, PenRuler: FaCompassDrafting,
 }
 
 function PageHero() {
@@ -21,14 +22,14 @@ function PageHero() {
         <img src="/images/projects/ugaas-noor-airport.jpeg" alt="" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-brand-indigo/70 via-brand-indigo/60 to-brand-cyan/50" />
       </div>
-      <div className="container-x text-white">
-        <div className="max-w-3xl">
+      <div className="container-x text-center text-white">
+        <div className="mx-auto max-w-3xl">
           <span className="chip-cyan border-white/20 bg-white/10 text-brand-cyan">Our Services</span>
           <h1 className="heading-xl mt-5 text-white">
             Ten service lines.<br />
             <span className="text-brand-cyan">Full project lifecycle.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/70">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
             An integrated range of consultancy, design and construction-related services — from
             feasibility and design through tendering, construction supervision and handover.
           </p>
@@ -45,15 +46,18 @@ export default function Services() {
 
       <section className="section bg-white">
         <div className="container-x">
-          <SectionHeading
-            kicker="Capabilities"
-            title={<>Each service, <span className="text-gradient">end-to-end.</span></>}
-            subtitle="Click any service for the deliverables SOMCES provides and the clients we typically serve."
-          />
+          <div className="text-center">
+            <SectionHeading
+              align="center"
+              kicker="Capabilities"
+              title={<>Each service, <span className="text-gradient">end-to-end.</span></>}
+              subtitle="Click any service for the deliverables SOMCES provides and the clients we typically serve."
+            />
+          </div>
 
           <div className="mt-16 grid gap-16">
             {services.map((s, idx) => {
-              const Icon = iconMap[s.icon] ?? Building2
+              const Icon = iconMap[s.icon] ?? FaBuilding
               const even = idx % 2 === 0
               return (
                 <motion.div
@@ -95,7 +99,7 @@ export default function Services() {
                       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                         {s.deliverables.map((d) => (
                           <li key={d} className="flex gap-2 text-sm text-ink-soft">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
+                            <FaCircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
                             {d}
                           </li>
                         ))}

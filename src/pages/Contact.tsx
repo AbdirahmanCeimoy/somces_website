@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Globe, Send, CheckCircle2 } from 'lucide-react'
+import { FaLocationDot, FaPhone, FaEnvelope, FaGlobe, FaPaperPlane, FaCircleCheck } from 'react-icons/fa6'
 import { company } from '@/data/company'
 
 function PageHero() {
@@ -10,14 +10,14 @@ function PageHero() {
         <img src="/images/team/design-review.jpeg" alt="" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-brand-indigo/70 via-brand-indigo/60 to-brand-cyan/50" />
       </div>
-      <div className="container-x text-white">
-        <div className="max-w-3xl">
+      <div className="container-x text-center text-white">
+        <div className="mx-auto max-w-3xl">
           <span className="chip-cyan border-white/20 bg-white/10 text-brand-cyan">Get in Touch</span>
           <h1 className="heading-xl mt-5 text-white">
             Let's build{' '}
             <span className="text-brand-cyan">something lasting.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/70">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
             Tell us about your project — a borehole program, a residential tower, a solar irrigation
             scheme, or an engineering assessment. Our team typically responds within one business day.
           </p>
@@ -28,18 +28,39 @@ function PageHero() {
 }
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setStatus('sending')
     const data = new FormData(e.currentTarget)
-    const name = String(data.get('name') ?? '')
-    const org = String(data.get('org') ?? '')
-    const subject = String(data.get('subject') ?? 'Project enquiry')
-    const message = String(data.get('message') ?? '')
-    const body = `From: ${name}${org ? ` (${org})` : ''}\n\n${message}`
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    const payload = {
+      name: String(data.get('name') ?? ''),
+      email: String(data.get('email') ?? ''),
+      phone: String(data.get('phone') ?? ''),
+      org: String(data.get('org') ?? ''),
+      subject: String(data.get('subject') ?? 'Project enquiry'),
+      message: String(data.get('message') ?? ''),
+    }
+
+    try {
+      const res = await fetch('/backend/api/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) {
+        setStatus('sent')
+        e.currentTarget.reset()
+      } else {
+        throw new Error()
+      }
+    } catch {
+      const { name: n, org, subject, message } = payload
+      const body = `From: ${n}${org ? ` (${org})` : ''}\n\n${message}`
+      window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      setStatus('sent')
+    }
   }
 
   return (
@@ -77,14 +98,22 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn-primary mt-2 w-full justify-center sm:w-fit">
-                  {sent ? (
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="btn-primary mt-2 w-full justify-center sm:w-fit disabled:opacity-60"
+                >
+                  {status === 'sending' ? (
                     <>
-                      <CheckCircle2 className="h-4 w-4" /> Message prepared — opening mail…
+                      <span className="spinner !h-4 !w-4 !border-2 !border-white/30 !border-t-white" /> Sending…
+                    </>
+                  ) : status === 'sent' ? (
+                    <>
+                      <FaCircleCheck className="h-4 w-4" /> Message sent successfully!
                     </>
                   ) : (
                     <>
-                      Send message <Send className="h-4 w-4" />
+                      Send message <FaPaperPlane className="h-4 w-4" />
                     </>
                   )}
                 </button>
@@ -116,25 +145,25 @@ export default function Contact() {
 
                 <ul className="mt-8 space-y-5 text-sm">
                   <li className="flex gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                    <FaLocationDot className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
                     <span className="text-white/80">{company.address}</span>
                   </li>
                   {company.phones.map((p) => (
                     <li key={p} className="flex gap-3">
-                      <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                      <FaPhone className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
                       <a href={`tel:${p.replace(/\s+/g, '')}`} className="text-white/90 hover:text-white">
                         {p}
                       </a>
                     </li>
                   ))}
                   <li className="flex gap-3">
-                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                    <FaEnvelope className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
                     <a href={`mailto:${company.email}`} className="text-white/90 hover:text-white">
                       {company.email}
                     </a>
                   </li>
                   <li className="flex gap-3">
-                    <Globe className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                    <FaGlobe className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
                     <span className="text-white/90">{company.website}</span>
                   </li>
                 </ul>

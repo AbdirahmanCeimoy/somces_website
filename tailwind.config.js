@@ -50,6 +50,8 @@ export default {
       },
       boxShadow: {
         soft: '0 1px 3px 0 rgba(10,13,46,0.08), 0 1px 2px -1px rgba(10,13,46,0.08)',
+        card: '0 4px 20px -2px rgba(10,13,46,0.08), 0 2px 8px -2px rgba(10,13,46,0.06)',
+        glow: '0 0 20px rgba(74,58,171,0.15)',
       },
     },
   },

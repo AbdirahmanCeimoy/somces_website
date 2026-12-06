@@ -416,6 +416,7 @@ export const projects: Project[] = [
     location: 'Mogadishu',
     summary:
       'Surveying, designs, BoQs, tender documents and supervision for rehabilitation of irrigation canals and associated infrastructure.',
+    image: '/images/projects/survey-field.jpeg',
   },
   {
     title: 'Emergency Water Supply — IDP Camps',
@@ -426,6 +427,7 @@ export const projects: Project[] = [
     location: 'Mogadishu',
     summary:
       'Design and installation of emergency water-supply systems (boreholes, storage tanks, sanitation) at IDP camps in Mogadishu.',
+    image: '/images/projects/ssf-water-tank.jpeg',
   },
   {
     title: 'Health Facilities Engineering — Hiran',
@@ -436,6 +438,7 @@ export const projects: Project[] = [
     location: 'Hiran',
     summary:
       'Engineering consultancy work for five health facilities in Hiran, Southern Somalia.',
+    image: '/images/projects/keysaney-hospital.jpeg',
   },
   {
     title: 'Solar-Powered Irrigation & Fodder Storage',
@@ -446,6 +449,7 @@ export const projects: Project[] = [
     location: 'Southwest / Jubbaland / Galmudug',
     summary:
       'Community-needs assessment and engineering design for a solar-powered irrigation system with integrated fodder-storage facilities.',
+    image: '/images/projects/power-generator.jpeg',
   },
   {
     title: 'YakaYaka Borehole — Additional 80m Depth',
@@ -456,6 +460,7 @@ export const projects: Project[] = [
     location: 'Somalia',
     summary:
       'Additional 80-metre depth drilling for the YakaYaka borehole project.',
+    image: '/images/projects/el-barde-borehole.jpeg',
   },
   {
     title: 'Garas Osman Borehole Water Supply System',
@@ -466,6 +471,7 @@ export const projects: Project[] = [
     location: 'Raage Ceel, Jowhar, Hirshabelle',
     summary:
       'Construction of Garas Osman borehole water-supply system in Raage Ceel, Jowhar District.',
+    image: '/images/projects/ssf-water-tank.jpeg',
   },
   {
     title: 'Balcad Borehole Drilling & Construction',
@@ -475,6 +481,7 @@ export const projects: Project[] = [
     location: 'Balcad',
     summary:
       'Drilling and construction of Balcad borehole.',
+    image: '/images/projects/el-barde-borehole.jpeg',
   },
   {
     title: 'Raage Cele Borehole Drilling & Construction',
@@ -484,6 +491,7 @@ export const projects: Project[] = [
     location: 'Somalia',
     summary:
       'Drilling and construction of Raage Cele borehole.',
+    image: '/images/projects/construction-site.jpeg',
   },
   {
     title: 'Mahaday Borehole Drilling & Construction',
@@ -493,6 +501,7 @@ export const projects: Project[] = [
     location: 'Mahaday',
     summary:
       'Drilling and construction of Mahaday borehole.',
+    image: '/images/projects/el-barde-borehole.jpeg',
   },
   {
     title: 'Afgoy Borehole Rehabilitation — Solar & Water Kiosks',
@@ -502,6 +511,7 @@ export const projects: Project[] = [
     location: 'Afgoy',
     summary:
       'Rehabilitation of borehole with civil structures, solar pumping systems, and water kiosks in Afgoy.',
+    image: '/images/projects/ssf-water-tank.jpeg',
   },
 ]
 

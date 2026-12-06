@@ -1,31 +1,29 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+
+function slugify(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[—–]/g, '-')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+}
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  Droplets,
-  Sun,
-  Ruler,
-  Waves,
-  Plane,
-  Milestone,
-  HeartPulse,
-  Tent,
-  ClipboardCheck,
-  CheckCircle2,
-  Sparkles,
-  ShieldCheck,
-  Users,
-} from 'lucide-react'
+  FaBuilding, FaDroplet, FaSolarPanel, FaCompassDrafting, FaWater,
+  FaPlaneUp, FaRoad, FaHospital, FaCampground, FaClipboardCheck,
+  FaBriefcase, FaGears, FaShieldHalved, FaUsers, FaCircleCheck,
+} from 'react-icons/fa6'
 import SectionHeading from '@/components/SectionHeading'
+import AnimatedCounter from '@/components/AnimatedCounter'
 import { company, services, clients, sectors } from '@/data/company'
 import { useProjects } from '@/hooks/useProjects'
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Building2, Droplets, Sun, Ruler, Waves, Plane, Milestone, HeartPulse, Tent, ClipboardCheck,
-  Building: Building2, Briefcase: Building2,
-  PenRuler: Ruler,
+  Building2: FaBuilding, Droplets: FaDroplet, Sun: FaSolarPanel, Ruler: FaCompassDrafting,
+  Waves: FaWater, Plane: FaPlaneUp, Milestone: FaRoad, HeartPulse: FaHospital,
+  Tent: FaCampground, ClipboardCheck: FaClipboardCheck,
+  Building: FaBuilding, Briefcase: FaBriefcase, PenRuler: FaCompassDrafting,
 }
 
 function Hero() {
@@ -39,19 +37,6 @@ function Hero() {
 
       <div className="container-x">
         <div className="mx-auto max-w-5xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white/80 backdrop-blur"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-cyan opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-cyan" />
-            </span>
-            Mogadishu · Delivering across Somalia since {company.founded}
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -100,7 +85,7 @@ function Hero() {
             {company.stats.map((s) => (
               <div key={s.label} className="bg-surface-dark/50 p-6 text-center">
                 <div className="font-display text-4xl font-bold text-brand-cyan sm:text-5xl">
-                  {s.value}
+                  <AnimatedCounter value={s.value} />
                 </div>
                 <div className="mt-2 text-xs font-semibold uppercase tracking-widest text-white/60">
                   {s.label}
@@ -119,8 +104,9 @@ function ServicesPreview() {
   return (
     <section className="section bg-white">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="text-center">
           <SectionHeading
+            align="center"
             kicker="What we do"
             title={
               <>
@@ -130,14 +116,14 @@ function ServicesPreview() {
             }
             subtitle="From feasibility and design through tendering, construction supervision and handover — ten service lines covering the full project lifecycle."
           />
-          <Link to="/services" className="btn-outline">
+          <Link to="/services" className="btn-outline mt-6 inline-flex">
             All Services <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {top.map((s, i) => {
-            const Icon = iconMap[s.icon] ?? Building2
+            const Icon = iconMap[s.icon] ?? FaBuilding
             return (
               <motion.div
                 key={s.slug}
@@ -169,22 +155,22 @@ function ServicesPreview() {
 function ValueProps() {
   const items = [
     {
-      icon: Sparkles,
+      icon: FaGears,
       title: 'Multi-disciplinary under one roof',
       body: 'Architecture, structural, electrical, mechanical, geotechnical engineering, and quantity surveying — integrated on every project.',
     },
     {
-      icon: ShieldCheck,
+      icon: FaShieldHalved,
       title: 'Local knowledge, international standards',
       body: 'Mogadishu-based team combining on-the-ground Somali market knowledge with design and supervision aligned to international standards.',
     },
     {
-      icon: Users,
+      icon: FaUsers,
       title: 'Track record with diverse clients',
       body: 'Government ministries, UN-affiliated implementing partners, Somali Red Crescent Society, international and national NGOs, and private developers.',
     },
     {
-      icon: CheckCircle2,
+      icon: FaCircleCheck,
       title: 'End-to-end capability',
       body: 'Feasibility, design, BoQ/tender documentation, and construction supervision — delivered by the same team.',
     },
@@ -192,7 +178,7 @@ function ValueProps() {
   return (
     <section className="section relative overflow-hidden bg-surface-alt">
       <div className="container-x relative">
-        <div className="mx-auto text-center">
+        <div className="text-center">
           <SectionHeading
             align="center"
             kicker="Why SOMCES"
@@ -237,8 +223,9 @@ function ProjectsStrip() {
   return (
     <section className="section bg-white">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="text-center">
           <SectionHeading
+            align="center"
             kicker="Portfolio"
             title={
               <>
@@ -248,7 +235,7 @@ function ProjectsStrip() {
             }
             subtitle="A snapshot of verified assignments — towers, stadiums, airports, borehole drilling, solar irrigation, flood mitigation and more."
           />
-          <Link to="/projects" className="btn-outline">
+          <Link to="/projects" className="btn-outline mt-6 inline-flex">
             All Projects <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -261,42 +248,48 @@ function ProjectsStrip() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.04 }}
-              className="group relative flex flex-col overflow-hidden rounded-3xl border border-black/5 bg-white transition-colors hover:border-brand-indigo/15"
             >
-              <div className="relative h-48 overflow-hidden">
-                {p.image ? (
-                  <img src={p.image} alt={p.title} className="h-full w-full object-cover" />
-                ) : (
-                  <div className="h-full w-full bg-brand-indigo-900" />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
-                  {p.category}
-                </div>
-                <div className="absolute inset-x-5 bottom-5 text-white">
-                  <div className="text-xs font-semibold uppercase tracking-widest text-brand-cyan">
-                    {p.location}
-                  </div>
-                  <div className="mt-1 font-display text-lg font-bold leading-tight drop-shadow">
-                    {p.title}
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <p className="text-sm text-ink-muted">{p.summary}</p>
-                <div className="mt-6 flex items-center justify-between border-t border-black/5 pt-4 text-xs">
-                  <div>
-                    <div className="font-semibold text-ink">{p.client}</div>
-                    <div className="text-ink-muted">{p.year}</div>
-                  </div>
-                  {p.value && (
-                    <div className="rounded-full bg-brand-indigo-50 px-3 py-1 font-bold text-brand-indigo">
-                      {p.value}
+              <Link
+                to={`/projects/${slugify(p.title)}`}
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white transition-all duration-300 hover:border-brand-indigo/15 hover:shadow-card hover:-translate-y-1"
+              >
+                <div className="relative h-48 overflow-hidden">
+                  {p.image ? (
+                    <img src={p.image} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-indigo-700 to-brand-indigo-900">
+                      <FaBuilding className="h-12 w-12 text-white/15" />
                     </div>
                   )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
+                    {p.category}
+                  </div>
+                  <div className="absolute inset-x-5 bottom-5 text-white">
+                    <div className="text-xs font-semibold uppercase tracking-widest text-brand-cyan">
+                      {p.location}
+                    </div>
+                    <div className="mt-1 font-display text-lg font-bold leading-tight drop-shadow">
+                      {p.title}
+                    </div>
+                  </div>
                 </div>
-              </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-sm text-ink-muted">{p.summary}</p>
+                  <div className="mt-6 flex items-center justify-between border-t border-black/5 pt-4 text-xs">
+                    <div>
+                      <div className="font-semibold text-ink">{p.client}</div>
+                      <div className="text-ink-muted">{p.year}</div>
+                    </div>
+                    {p.value && (
+                      <div className="rounded-full bg-brand-indigo-50 px-3 py-1 font-bold text-brand-indigo">
+                        {p.value}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </Link>
             </motion.article>
           ))}
         </div>
@@ -313,21 +306,24 @@ function SectorsBand() {
         <div className="absolute inset-0 bg-gradient-to-br from-brand-indigo/80 to-surface-dark/85" />
       </div>
       <div className="container-x relative">
-        <SectionHeading
-          light
-          kicker="Sectors"
-          title={
-            <>
-              Eight sectors.{' '}
-              <span className="text-brand-cyan">One team.</span>
-            </>
-          }
-          subtitle="From commercial towers to humanitarian WASH, from aviation to flood defense — real experience across the sectors that matter most for Somalia."
-        />
+        <div className="text-center">
+          <SectionHeading
+            light
+            align="center"
+            kicker="Sectors"
+            title={
+              <>
+                Eight sectors.{' '}
+                <span className="text-brand-cyan">One team.</span>
+              </>
+            }
+            subtitle="From commercial towers to humanitarian WASH, from aviation to flood defense — real experience across the sectors that matter most for Somalia."
+          />
+        </div>
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {sectors.map((s, i) => {
-            const Icon = iconMap[s.icon] ?? Building2
+            const Icon = iconMap[s.icon] ?? FaBuilding
             return (
               <motion.div
                 key={s.name}
@@ -355,27 +351,30 @@ function ClientsWall() {
   return (
     <section className="section bg-white">
       <div className="container-x">
-        <SectionHeading
-          align="center"
-          kicker="Our Clients"
-          title={
-            <>
-              Governments, UN agencies, NGOs and{' '}
-              <span className="text-gradient">leading developers.</span>
-            </>
-          }
-          subtitle="SOMCES has worked with a diverse range of clients across various industries."
-        />
+        <div className="text-center">
+          <SectionHeading
+            align="center"
+            kicker="Our Clients"
+            title={
+              <>
+                Governments, UN agencies, NGOs and{' '}
+                <span className="text-gradient">leading developers.</span>
+              </>
+            }
+            subtitle="SOMCES has worked with a diverse range of clients across various industries."
+          />
+        </div>
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {clients.map((c) => (
             <div
               key={c.name}
-              className="flex h-28 items-center justify-center rounded-2xl border border-black/5 bg-white p-5 transition-colors hover:border-brand-indigo/15"
+              className="flex h-28 items-center justify-center rounded-2xl border border-black/5 bg-white p-5 transition-all duration-300 hover:border-brand-indigo/15 hover:shadow-soft hover:-translate-y-0.5"
             >
               <img
                 src={c.logo}
                 alt={c.name}
+                loading="lazy"
                 className="max-h-16 max-w-[140px] object-contain"
               />
             </div>
