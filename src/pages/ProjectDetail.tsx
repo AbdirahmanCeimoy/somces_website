@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import {
   FaBuilding, FaDroplet, FaSolarPanel, FaWater, FaPlaneUp,
   FaHospital, FaCampground, FaRoad, FaLocationDot, FaCalendar,
-  FaBriefcase, FaCoins,
+  FaBriefcase,
 } from 'react-icons/fa6'
 import { useProjects } from '@/hooks/useProjects'
 
@@ -84,7 +84,6 @@ export default function ProjectDetail() {
               <InfoCard icon={FaBriefcase} label="Client" value={project.client} />
               <InfoCard icon={FaLocationDot} label="Location" value={project.location} />
               <InfoCard icon={FaCalendar} label="Period" value={project.year} />
-              <InfoCard icon={FaCoins} label="Contract Value" value={project.value ?? 'Undisclosed'} />
             </motion.div>
 
             {project.image && (

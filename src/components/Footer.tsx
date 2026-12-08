@@ -80,15 +80,17 @@ export default function Footer() {
                   {company.phones[0]}
                 </a>
               </li>
-              <li className="flex gap-2.5">
-                <FaEnvelope className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
-                <a
-                  href={`mailto:${company.email}`}
-                  className="text-white/70 transition-colors hover:text-white"
-                >
-                  {company.email}
-                </a>
-              </li>
+              {company.emails.map((em) => (
+                <li key={em} className="flex gap-2.5">
+                  <FaEnvelope className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
+                  <a
+                    href={`mailto:${em}`}
+                    className="text-white/70 transition-colors hover:text-white"
+                  >
+                    {em}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

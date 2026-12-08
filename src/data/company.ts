@@ -9,7 +9,7 @@ export const company = {
   address:
     'Home #404, Adani Tower 2, 4th Floor, Makka Al-Mukarama Road, Hodan District, Mogadishu, Somalia',
   phones: ['+252 61 5180870', '+252 51 5180870', '+252 77 0995757'],
-  email: 'info@somces.org',
+  emails: ['info@somces.org', 'somcescompany@gmail.com'],
   website: 'www.somces.org',
   vision:
     "To be Somalia's leading engineering and consulting firm, delivering innovative and sustainable solutions that enhance community resilience and support national development.",
@@ -39,7 +39,7 @@ export const company = {
   ],
   stats: [
     { value: '15+', label: 'Years in Business' },
-    { value: '50+', label: 'Projects Delivered' },
+    { value: '200+', label: 'Projects Delivered' },
     { value: '25+', label: 'Trusted Clients' },
     { value: '6', label: 'Federal States Covered' },
   ],
@@ -119,10 +119,10 @@ export const services: Service[] = [
   },
   {
     slug: 'energy-power',
-    title: 'Energy & Power Solutions',
-    short: 'Solar, wind, grid, generators, energy audits',
+    title: 'Energy & Power Solutions & Project Management & Supervision',
+    short: 'Solar, wind, grid, energy audits, CPM planning & QA/QC',
     description:
-      'A range of energy and power solutions helping businesses, organizations, and communities reduce consumption and improve sustainability.',
+      'A range of energy and power solutions helping businesses, organizations, and communities reduce consumption and improve sustainability.\n\nDetailed project planning using methodologies such as the Critical Path Method (CPM) to keep projects on time and within budget, with on-site supervision from groundworks through finishing.',
     deliverables: [
       'Solar power system design & installation',
       'Wind power system design & installation',
@@ -131,73 +131,6 @@ export const services: Service[] = [
       'Energy storage system design',
       'Diesel generator installation & maintenance',
       'Renewable energy feasibility studies',
-    ],
-    icon: 'Sun',
-  },
-  {
-    slug: 'flood-mitigation',
-    title: 'Flood Mitigation & Environment',
-    short: 'Shabelle River assessment & flood-defense design',
-    description:
-      'Rapid field assessments, technical drawings, BoQs, and tender documentation for flood-mitigation works, including the Shabelle River assignment covering Hiran and Middle Shabelle regions.',
-    deliverables: [
-      'Rapid field assessments',
-      'Technical drawings & BoQs',
-      'Flood-mitigation tender documents',
-      'Environmental impact analyses',
-      'Rainwater harvesting systems',
-    ],
-    icon: 'Waves',
-  },
-  {
-    slug: 'aviation',
-    title: 'Aviation Infrastructure',
-    short: 'Airport terminals, SCAA rehabilitation',
-    description:
-      'Engineering consulting services for the rehabilitation of Somali Civil Aviation Authority (SCAA) buildings at Aden Abdulle International Airport, complemented by in-house terminal design capability.',
-    deliverables: [
-      'Airport terminal design',
-      'Runway & apron planning',
-      'Passenger-hall interior design',
-      'Aviation-facility rehabilitation',
-    ],
-    icon: 'Plane',
-  },
-  {
-    slug: 'health-facilities',
-    title: 'Health Facility Engineering',
-    short: 'Hospitals, maternity wards, health-center design',
-    description:
-      'Engineering drawings, BoQs, and tender documents for rehabilitation of Maternity and Fistula wards at Keysaney Hospital, plus consultancy for health facilities in Hiran.',
-    deliverables: [
-      'Hospital rehabilitation design',
-      'Maternity & Fistula ward drawings',
-      'Health facility assessments',
-      'Medical infrastructure BoQs',
-    ],
-    icon: 'HeartPulse',
-  },
-  {
-    slug: 'shelter-idp',
-    title: 'Shelter & IDP Planning',
-    short: 'IDP camps & humanitarian shelter design',
-    description:
-      'Technical planning support for shelter and camp-establishment programs, including the Kahda District IDP camp in Mogadishu, and engineering support to health-facility rehabilitation programs.',
-    deliverables: [
-      'IDP camp technical planning',
-      'Shelter design & budgeting',
-      'Site-layout engineering',
-      'WASH integration',
-    ],
-    icon: 'Tent',
-  },
-  {
-    slug: 'project-management',
-    title: 'Project Management & Supervision',
-    short: 'CPM planning, QA/QC & construction supervision',
-    description:
-      'Detailed project planning using methodologies such as the Critical Path Method (CPM) to keep projects on time and within budget, with on-site supervision from groundworks through finishing.',
-    deliverables: [
       'Project planning (CPM)',
       'On-site construction supervision',
       'Quality Assurance & Control',
@@ -205,7 +138,7 @@ export const services: Service[] = [
       'Contractor coordination',
       'Handover & snagging',
     ],
-    icon: 'ClipboardCheck',
+    icon: 'Sun',
   },
 ]
 
@@ -222,21 +155,39 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'JCC Tower — Design & Supervision',
-    client: 'Real Estate Investment Company (RICOM)',
-    year: '2023 – 2026',
-    value: '$189,690',
+    title: 'Central Bank Office — Structural Assessment',
+    client: 'Central Bank of Somalia',
+    year: 'Mar 2026',
     category: 'Buildings',
     location: 'Mogadishu',
     summary:
-      'Consultancy service contract for the provision of engineering design and construction supervision of the JCC Tower in Mogadishu.',
-    image: '/images/projects/jcc-tower.jpeg',
+      'Structural assessment and engineering evaluation of the existing Central Bank office building.',
+    image: '/images/projects/central-bank.jpeg',
+  },
+  {
+    title: 'IOM Office Blocks — Rehabilitation & Upgrade',
+    client: 'International Organization for Migration (IOM)',
+    year: 'Jan – Mar 2026',
+    category: 'Buildings',
+    location: 'Mogadishu',
+    summary:
+      'Rehabilitation and upgrade of office block staircase and side protection system, CoM & CS Office Blocks, OP Compound, AAIA, Mogadishu.',
+    image: '/images/projects/iom-office-blocks.jpeg',
+  },
+  {
+    title: 'GIZ Architectural & Engineering Services',
+    client: 'Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)',
+    year: 'Oct 2025 – Dec 2026',
+    category: 'Buildings',
+    location: 'Somalia',
+    summary:
+      'Framework architectural and engineering services contract supporting development programming.',
+    image: '/images/projects/giz-engineering.jpeg',
   },
   {
     title: 'Mogadishu National Stadium — Sports City',
     client: 'Blue Light General Services',
     year: '2025',
-    value: '$44,955',
     category: 'Buildings',
     location: 'Mogadishu',
     summary:
@@ -254,21 +205,29 @@ export const projects: Project[] = [
     image: '/images/projects/ugaas-noor-airport.jpeg',
   },
   {
-    title: 'SCAA Aden Abdulle International Airport — Rehabilitation',
-    client: 'Somali Civil Aviation Authority',
-    year: '2020',
-    value: '$5,196',
-    category: 'Aviation',
-    location: 'Mogadishu',
+    title: 'GREDO New Office Design & Supervision',
+    client: 'Gargaar Relief and Development Organization',
+    year: 'Jan 2024 – May 2026',
+    category: 'Buildings',
+    location: 'Baidoa',
     summary:
-      'Engineering consulting services for rehabilitation of SCAA buildings at Aden Abdulle International Airport.',
-    image: '/images/projects/airport-checkin.jpeg',
+      'Architectural and engineering design plus construction supervision of GREDO new office in Baidoa.',
+    image: '/images/projects/gredo-new-office.jpeg',
+  },
+  {
+    title: 'Labaale Secondary Canals Rehabilitation',
+    client: 'FAO',
+    year: 'Aug 2023',
+    category: 'Infrastructure',
+    location: 'Jowhar, Hirshabelle',
+    summary:
+      'Rehabilitation of Labaale Secondary Canals in Jowhar — part of broader irrigation and WASH programming.',
+    image: '/images/projects/labaale-canal.jpeg',
   },
   {
     title: 'Shabelle River Flood Mitigation',
     client: 'Ministry of Agriculture & Irrigation (Hirshabelle)',
     year: 'Jul – Oct 2023',
-    value: '$50,620',
     category: 'Flood',
     location: 'Hiran & Middle Shabelle',
     summary:
@@ -276,65 +235,19 @@ export const projects: Project[] = [
     image: '/images/projects/survey-field.jpeg',
   },
   {
-    title: 'El Barde Borehole Drilling & Auxiliary Works',
-    client: 'UNDP',
-    year: 'Apr 2018',
-    value: '$26,364',
-    category: 'Water',
-    location: 'El Barde',
+    title: 'JCC Tower — Design & Supervision',
+    client: 'Real Estate Investment Company (RICOM)',
+    year: '2023 – 2026',
+    category: 'Buildings',
+    location: 'Mogadishu',
     summary:
-      'Civil works including borehole drilling and auxiliary infrastructure in El Barde.',
-    image: '/images/projects/el-barde-borehole.jpeg',
-  },
-  {
-    title: 'Xumbays Borehole & Water Supply System',
-    client: 'UNICEF',
-    year: 'Dec 2019',
-    value: '$147,882',
-    category: 'Water',
-    location: 'Bari, Puntland',
-    summary:
-      'Drilling and equipping of boreholes and construction of water-supply system components.',
-    image: '/images/projects/construction-site.jpeg',
-  },
-  {
-    title: 'CEEL Xagar Water Supply System',
-    client: 'UNICEF',
-    year: 'Aug 2021',
-    value: '$141,672',
-    category: 'Water',
-    location: 'Mudug, Puntland',
-    summary:
-      'Drilling and equipping of boreholes and construction of water-supply system components in CEEL Xagar.',
-    image: '/images/projects/power-generator.jpeg',
-  },
-  {
-    title: 'Elevated Water & Second Borehole',
-    client: 'Somali Stability Fund (SSF)',
-    year: 'Dec 2019',
-    value: '$161,618',
-    category: 'Water',
-    location: 'Somalia',
-    summary:
-      'Drilling, casing, capping and equipping of a second new borehole and construction of elevated water tank.',
-    image: '/images/projects/ssf-water-tank.jpeg',
-  },
-  {
-    title: 'Solar-Powered Irrigation Scheme for 225 HHs',
-    client: 'SYPD',
-    year: 'Dec 2024',
-    value: '$110,040',
-    category: 'Energy',
-    location: 'Beledweyne, Hiran',
-    summary:
-      'Stationed solar-powered irrigation scheme for 225 households (including 140 female-headed households) in Beledweyne.',
-    image: '/images/projects/survey-field.jpeg',
+      'Consultancy service contract for the provision of engineering design and construction supervision of the JCC Tower in Mogadishu.',
+    image: '/images/projects/jcc-tower.jpeg',
   },
   {
     title: 'Keysaney Hospital — Maternity & Fistula Wards',
     client: 'Somali Red Crescent Society (SRCS)',
     year: 'Dec 2022',
-    value: '$14,610',
     category: 'Health',
     location: 'Mogadishu',
     summary:
@@ -342,176 +255,44 @@ export const projects: Project[] = [
     image: '/images/projects/keysaney-hospital.jpeg',
   },
   {
-    title: 'GREDO New Office Design & Supervision',
-    client: 'Gargaar Relief and Development Organization',
-    year: 'Jan 2024 – May 2026',
-    value: '$32,068',
-    category: 'Buildings',
-    location: 'Baidoa',
-    summary:
-      'Architectural and engineering design plus construction supervision of GREDO new office in Baidoa.',
-    image: '/images/projects/construction-site.jpeg',
-  },
-  {
-    title: 'Kahda District IDP Camp — Shelter Planning',
-    client: 'Human Appeal, Somalia',
-    year: 'Apr – Oct 2020',
-    value: '$60,000',
-    category: 'Buildings',
+    title: 'SCAA Aden Abdulle International Airport — Rehabilitation',
+    client: 'Somali Civil Aviation Authority',
+    year: '2020',
+    category: 'Aviation',
     location: 'Mogadishu',
     summary:
-      'Shelter technical planning for designing and budgeting a new IDP camp at Kahda District, Mogadishu.',
-    image: '/images/projects/team-site.jpeg',
+      'Engineering consulting services for rehabilitation of SCAA buildings at Aden Abdulle International Airport.',
+    image: '/images/projects/airport-checkin.jpeg',
   },
   {
-    title: 'Labaale Secondary Canals Rehabilitation',
-    client: 'FAO',
-    year: 'Aug 2023',
-    value: '$218,951',
-    category: 'Infrastructure',
-    location: 'Jowhar, Hirshabelle',
-    summary:
-      'Rehabilitation of Labaale Secondary Canals in Jowhar — part of broader irrigation and WASH programming.',
-    image: '/images/projects/survey-field.jpeg',
-  },
-  {
-    title: 'IOM Ocean Plot — Electrical & Solar Optimization',
-    client: 'International Organization for Migration (IOM)',
-    year: 'Jan – Mar 2026',
-    value: '$8,500',
-    category: 'Energy',
-    location: 'Somalia',
-    summary:
-      'Technical assessment and design for relocation and optimization of electrical infrastructure and solar power integration.',
-    image: '/images/projects/iom-ocean-plot.jpeg',
-  },
-  {
-    title: 'Central Bank Office — Structural Assessment',
-    client: 'Central Bank of Somalia',
-    year: 'Mar 2026',
-    value: '$2,000',
-    category: 'Buildings',
-    location: 'Mogadishu',
-    summary:
-      'Structural assessment and engineering evaluation of the existing Central Bank office building.',
-    image: '/images/projects/central-bank.jpeg',
-  },
-  {
-    title: 'GIZ Architectural & Engineering Services',
-    client: 'Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)',
-    year: 'Oct 2025 – Dec 2026',
-    value: '$45,025',
-    category: 'Buildings',
-    location: 'Somalia',
-    summary:
-      'Framework architectural and engineering services contract supporting development programming.',
-    image: '/images/projects/iom-ocean-plot.jpeg',
-  },
-  {
-    title: 'Irrigation Canal Rehabilitation & Supervision',
-    client: 'SADAR Institute (SI)',
-    year: 'Feb – Sep 2022',
-    value: '$25,700',
-    category: 'Infrastructure',
-    location: 'Mogadishu',
-    summary:
-      'Surveying, designs, BoQs, tender documents and supervision for rehabilitation of irrigation canals and associated infrastructure.',
-    image: '/images/projects/survey-field.jpeg',
-  },
-  {
-    title: 'Emergency Water Supply — IDP Camps',
-    client: 'SADAR Institute (SI)',
-    year: 'Jun – Nov 2022',
-    value: '$76,565',
+    title: 'Elevated Water & Second Borehole',
+    client: 'Somali Stability Fund (SSF)',
+    year: 'Dec 2019',
     category: 'Water',
-    location: 'Mogadishu',
+    location: 'Somalia',
     summary:
-      'Design and installation of emergency water-supply systems (boreholes, storage tanks, sanitation) at IDP camps in Mogadishu.',
+      'Drilling, casing, capping and equipping of a second new borehole and construction of elevated water tank.',
     image: '/images/projects/ssf-water-tank.jpeg',
   },
   {
-    title: 'Health Facilities Engineering — Hiran',
-    client: 'Hiran Development Program (HDP)',
-    year: 'Jul 2021',
-    value: '$19,200',
-    category: 'Health',
-    location: 'Hiran',
-    summary:
-      'Engineering consultancy work for five health facilities in Hiran, Southern Somalia.',
-    image: '/images/projects/keysaney-hospital.jpeg',
-  },
-  {
-    title: 'Solar-Powered Irrigation & Fodder Storage',
-    client: 'SADAR Institute (SI)',
-    year: 'Feb – Apr 2024',
-    value: '$38,550',
-    category: 'Energy',
-    location: 'Southwest / Jubbaland / Galmudug',
-    summary:
-      'Community-needs assessment and engineering design for a solar-powered irrigation system with integrated fodder-storage facilities.',
-    image: '/images/projects/power-generator.jpeg',
-  },
-  {
-    title: 'YakaYaka Borehole — Additional 80m Depth',
+    title: 'Xumbays Borehole & Water Supply System',
     client: 'UNICEF',
-    year: 'Dec 2022',
-    value: '$45,563',
+    year: 'Dec 2019',
     category: 'Water',
-    location: 'Somalia',
+    location: 'Bari, Puntland',
     summary:
-      'Additional 80-metre depth drilling for the YakaYaka borehole project.',
-    image: '/images/projects/el-barde-borehole.jpeg',
-  },
-  {
-    title: 'Garas Osman Borehole Water Supply System',
-    client: 'ADRA',
-    year: 'Sep 2024',
-    value: '$394,980',
-    category: 'Water',
-    location: 'Raage Ceel, Jowhar, Hirshabelle',
-    summary:
-      'Construction of Garas Osman borehole water-supply system in Raage Ceel, Jowhar District.',
-    image: '/images/projects/ssf-water-tank.jpeg',
-  },
-  {
-    title: 'Balcad Borehole Drilling & Construction',
-    client: 'DirectAid',
-    year: 'Dec 2024',
-    category: 'Water',
-    location: 'Balcad',
-    summary:
-      'Drilling and construction of Balcad borehole.',
-    image: '/images/projects/el-barde-borehole.jpeg',
-  },
-  {
-    title: 'Raage Cele Borehole Drilling & Construction',
-    client: 'DirectAid',
-    year: 'Dec 2024',
-    category: 'Water',
-    location: 'Somalia',
-    summary:
-      'Drilling and construction of Raage Cele borehole.',
+      'Drilling and equipping of boreholes and construction of water-supply system components.',
     image: '/images/projects/construction-site.jpeg',
   },
   {
-    title: 'Mahaday Borehole Drilling & Construction',
-    client: 'DirectAid',
-    year: 'Dec 2024',
+    title: 'El Barde Borehole Drilling & Auxiliary Works',
+    client: 'UNDP',
+    year: 'Apr 2018',
     category: 'Water',
-    location: 'Mahaday',
+    location: 'El Barde',
     summary:
-      'Drilling and construction of Mahaday borehole.',
+      'Civil works including borehole drilling and auxiliary infrastructure in El Barde.',
     image: '/images/projects/el-barde-borehole.jpeg',
-  },
-  {
-    title: 'Afgoy Borehole Rehabilitation — Solar & Water Kiosks',
-    client: 'FAO',
-    year: 'Aug 2023',
-    category: 'Water',
-    location: 'Afgoy',
-    summary:
-      'Rehabilitation of borehole with civil structures, solar pumping systems, and water kiosks in Afgoy.',
-    image: '/images/projects/ssf-water-tank.jpeg',
   },
 ]
 
@@ -613,10 +394,10 @@ export const sectors = [
 ]
 
 export const geographicCoverage = [
-  { region: 'Banaadir', note: 'Mogadishu — JCC Tower, Keysaney Hospital, SCAA, Kahda IDP' },
-  { region: 'Hirshabelle', note: 'Hiran & Middle Shabelle — Shabelle River, health facilities' },
-  { region: 'South West State', note: 'Baidoa (GREDO office) & solar-powered irrigation' },
-  { region: 'Jubbaland State', note: 'Solar-powered irrigation & fodder-storage' },
-  { region: 'Galmudug State', note: 'Solar-powered irrigation & fodder-storage' },
-  { region: 'Puntland (Bari & Mudug)', note: 'Xumbays & CEEL Xagar water supply' },
+  { region: 'Banaadir', note: 'Mogadishu' },
+  { region: 'Hirshabelle', note: 'Hiran & Middle Shabelle' },
+  { region: 'South West State', note: 'Baidoa' },
+  { region: 'Jubbaland State', note: 'Jubbaland' },
+  { region: 'Galmudug State', note: 'Galmudug' },
+  { region: 'Puntland', note: 'Bari & Mudug' },
 ]

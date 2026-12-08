@@ -11,29 +11,27 @@ function slugify(title: string) {
 }
 import {
   FaBuilding, FaDroplet, FaSolarPanel, FaCompassDrafting, FaWater,
-  FaPlaneUp, FaRoad, FaHospital, FaCampground, FaClipboardCheck,
+  FaPlaneUp, FaRoad, FaHospital, FaCampground,
   FaBriefcase, FaGears, FaShieldHalved, FaUsers, FaCircleCheck,
 } from 'react-icons/fa6'
 import SectionHeading from '@/components/SectionHeading'
 import AnimatedCounter from '@/components/AnimatedCounter'
+import HeroSlider from '@/components/HeroSlider'
 import { company, services, clients, sectors } from '@/data/company'
 import { useProjects } from '@/hooks/useProjects'
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Building2: FaBuilding, Droplets: FaDroplet, Sun: FaSolarPanel, Ruler: FaCompassDrafting,
   Waves: FaWater, Plane: FaPlaneUp, Milestone: FaRoad, HeartPulse: FaHospital,
-  Tent: FaCampground, ClipboardCheck: FaClipboardCheck,
+  Tent: FaCampground,
   Building: FaBuilding, Briefcase: FaBriefcase, PenRuler: FaCompassDrafting,
 }
 
 function Hero() {
   return (
     <section className="relative isolate overflow-hidden pt-32 pb-24 lg:pt-44 lg:pb-32">
-      {/* Background */}
-      <div className="absolute inset-0 -z-10">
-        <img src="/images/hero/stadium-aerial.jpeg" alt="" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-indigo/70 via-brand-indigo/60 to-brand-cyan/50" />
-      </div>
+      {/* Background slider */}
+      <HeroSlider />
 
       <div className="container-x">
         <div className="mx-auto max-w-5xl text-center">
@@ -282,11 +280,6 @@ function ProjectsStrip() {
                       <div className="font-semibold text-ink">{p.client}</div>
                       <div className="text-ink-muted">{p.year}</div>
                     </div>
-                    {p.value && (
-                      <div className="rounded-full bg-brand-indigo-50 px-3 py-1 font-bold text-brand-indigo">
-                        {p.value}
-                      </div>
-                    )}
                   </div>
                 </div>
               </Link>
@@ -409,8 +402,8 @@ function CTA() {
               >
                 Request a Quote <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href={`mailto:${company.email}`} className="btn-ghost border-white/30 text-white">
-                {company.email}
+              <a href={`mailto:${company.emails[0]}`} className="btn-ghost border-white/30 text-white">
+                {company.emails[0]}
               </a>
             </div>
           </div>

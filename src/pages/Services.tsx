@@ -2,17 +2,15 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import {
-  FaBuilding, FaDroplet, FaSolarPanel, FaCompassDrafting, FaWater,
-  FaPlaneUp, FaRoad, FaHospital, FaCampground, FaClipboardCheck,
-  FaCircleCheck,
+  FaBuilding, FaDroplet, FaSolarPanel, FaCompassDrafting,
+  FaRoad, FaCircleCheck,
 } from 'react-icons/fa6'
 import SectionHeading from '@/components/SectionHeading'
 import { services } from '@/data/company'
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Building2: FaBuilding, Droplets: FaDroplet, Sun: FaSolarPanel, Ruler: FaCompassDrafting,
-  Waves: FaWater, Plane: FaPlaneUp, Milestone: FaRoad, HeartPulse: FaHospital,
-  Tent: FaCampground, ClipboardCheck: FaClipboardCheck, PenRuler: FaCompassDrafting,
+  Milestone: FaRoad,
 }
 
 function PageHero() {
@@ -26,7 +24,7 @@ function PageHero() {
         <div className="mx-auto max-w-3xl">
           <span className="chip-cyan border-white/20 bg-white/10 text-brand-cyan">Our Services</span>
           <h1 className="heading-xl mt-5 text-white">
-            Ten service lines.<br />
+            Five service lines.<br />
             <span className="text-brand-cyan">Full project lifecycle.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
@@ -90,7 +88,9 @@ export default function Services() {
                   <div className={`lg:col-span-7 ${even ? '' : 'lg:order-1'}`}>
                     <div className="chip">0{idx + 1}</div>
                     <h3 className="heading-md mt-3 text-ink">{s.title}</h3>
-                    <p className="mt-4 text-lg text-ink-muted">{s.description}</p>
+                    {s.description.split('\n\n').map((para, i) => (
+                      <p key={i} className={`${i === 0 ? 'mt-4' : 'mt-3'} text-lg text-ink-muted`}>{para}</p>
+                    ))}
 
                     <div className="mt-8 rounded-2xl border border-black/5 bg-surface-alt p-6">
                       <div className="font-display text-sm font-bold uppercase tracking-widest text-brand-indigo">

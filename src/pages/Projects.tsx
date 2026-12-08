@@ -68,18 +68,18 @@ export default function Projects() {
                   key={c}
                   onClick={() => setCat(c)}
                   className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                    active ? 'text-white' : 'text-ink-soft hover:text-brand-indigo'
+                    active ? 'text-brand-indigo' : 'text-ink-soft hover:text-brand-indigo'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="cat-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-brand-indigo"
+                      className="absolute inset-0 -z-10 rounded-full bg-brand-indigo-50"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
                   {c}
-                  <span className={`ml-2 text-[11px] ${active ? 'text-white/80' : 'text-ink-muted'}`}>
+                  <span className={`ml-2 text-[11px] ${active ? 'text-brand-indigo/60' : 'text-ink-muted'}`}>
                     {count}
                   </span>
                 </button>
@@ -122,11 +122,6 @@ export default function Projects() {
                         <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
                         {p.category}
                       </div>
-                      {p.value && (
-                        <div className="absolute right-5 top-5 rounded-full bg-brand-cyan/90 px-3 py-1 text-[11px] font-bold text-surface-dark backdrop-blur-sm">
-                          {p.value}
-                        </div>
-                      )}
                       <div className="absolute inset-x-5 bottom-5 text-white">
                         <div className="text-xs font-semibold uppercase tracking-widest text-brand-cyan">
                           {p.location}

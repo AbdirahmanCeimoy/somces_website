@@ -58,7 +58,7 @@ export default function Contact() {
     } catch {
       const { name: n, org, subject, message } = payload
       const body = `From: ${n}${org ? ` (${org})` : ''}\n\n${message}`
-      window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      window.location.href = `mailto:${company.emails[0]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       setStatus('sent')
     }
   }
@@ -120,9 +120,14 @@ export default function Contact() {
 
                 <p className="text-xs text-ink-muted">
                   Or email us directly at{' '}
-                  <a className="font-semibold text-brand-indigo" href={`mailto:${company.email}`}>
-                    {company.email}
-                  </a>
+                  {company.emails.map((em, i) => (
+                    <span key={em}>
+                      {i > 0 && ' or '}
+                      <a className="font-semibold text-brand-indigo" href={`mailto:${em}`}>
+                        {em}
+                      </a>
+                    </span>
+                  ))}
                 </p>
               </form>
             </div>
@@ -156,12 +161,14 @@ export default function Contact() {
                       </a>
                     </li>
                   ))}
-                  <li className="flex gap-3">
-                    <FaEnvelope className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
-                    <a href={`mailto:${company.email}`} className="text-white/90 hover:text-white">
-                      {company.email}
-                    </a>
-                  </li>
+                  {company.emails.map((em) => (
+                    <li key={em} className="flex gap-3">
+                      <FaEnvelope className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
+                      <a href={`mailto:${em}`} className="text-white/90 hover:text-white">
+                        {em}
+                      </a>
+                    </li>
+                  ))}
                   <li className="flex gap-3">
                     <FaGlobe className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
                     <span className="text-white/90">{company.website}</span>
