@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!backend|api).*)", "destination": "/index.html" }
+  ]
+}
