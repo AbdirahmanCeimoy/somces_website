@@ -27,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $year = trim($_POST['year'] ?? '');
     $value = trim($_POST['value'] ?? '');
     $category = $_POST['category'] ?? '';
+    $type = $_POST['type'] ?? 'Consultancy';
     $location = trim($_POST['location'] ?? '');
     $summary = trim($_POST['summary'] ?? '');
     $image = $project['image'];
@@ -53,8 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (!$error) {
-            $stmt = $db->prepare('UPDATE projects SET title=?, client=?, year=?, value=?, category=?, location=?, summary=?, image=? WHERE id=?');
-            $stmt->execute([$title, $client, $year ?: null, $value ?: null, $category, $location, $summary, $image, $id]);
+            $stmt = $db->prepare('UPDATE projects SET title=?, client=?, year=?, value=?, category=?, type=?, location=?, summary=?, image=? WHERE id=?');
+            $stmt->execute([$title, $client, $year ?: null, $value ?: null, $category, $type, $location, $summary, $image, $id]);
             header('Location: projects.php?msg=updated');
             exit;
         }
@@ -98,12 +99,6 @@ renderHeader('Edit Project');
                        placeholder="Start and end dates or year">
             </div>
             <div class="form-group">
-                <label for="value">Contract Value (USD)</label>
-                <input type="text" id="value" name="value" class="form-control"
-                       value="<?= htmlspecialchars($project['value'] ?? '') ?>"
-                       placeholder="Total contract amount in USD">
-            </div>
-            <div class="form-group">
                 <label for="category">Category <span class="required">*</span></label>
                 <select id="category" name="category" class="form-control" required>
                     <?php
@@ -113,6 +108,13 @@ renderHeader('Edit Project');
                     ?>
                         <option value="<?= $c ?>" <?= $sel ?>><?= $c ?></option>
                     <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="type">Service Type <span class="required">*</span></label>
+                <select id="type" name="type" class="form-control" required>
+                    <option value="Consultancy" <?= ($project['type'] ?? '') === 'Consultancy' ? 'selected' : '' ?>>Consultancy</option>
+                    <option value="Construction" <?= ($project['type'] ?? '') === 'Construction' ? 'selected' : '' ?>>Construction</option>
                 </select>
             </div>
             <div class="form-group">

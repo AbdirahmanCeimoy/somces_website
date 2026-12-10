@@ -40,7 +40,7 @@ renderHeader('Projects');
                 <th>Client</th>
                 <th>Year</th>
                 <th>Category</th>
-                <th>Value</th>
+                <th>Type</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -58,7 +58,7 @@ renderHeader('Projects');
                 <td style="font-size:13px;"><?= htmlspecialchars($p['client']) ?></td>
                 <td style="font-size:13px;"><?= htmlspecialchars($p['year'] ?? '') ?></td>
                 <td><span class="badge badge-<?= strtolower($p['category']) ?>"><?= $p['category'] ?></span></td>
-                <td style="font-size:13px; font-weight:600;"><?= $p['value'] ? htmlspecialchars($p['value']) : '—' ?></td>
+                <td><span class="badge badge-<?= strtolower($p['type'] ?? 'consultancy') ?>"><?= $p['type'] ?? 'Consultancy' ?></span></td>
                 <td>
                     <div style="display:flex; gap:6px;">
                         <a href="edit-project.php?id=<?= $p['id'] ?>" class="btn btn-secondary btn-sm">Edit</a>

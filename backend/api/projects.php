@@ -22,7 +22,7 @@ switch ($method) {
             $project = $stmt->fetch();
             echo json_encode($project ?: ['error' => 'Not found']);
         } else {
-            $stmt = $db->query('SELECT * FROM projects WHERE is_active = 1 ORDER BY sort_order ASC, created_at DESC');
+            $stmt = $db->query('SELECT id, title, client, year, category, type, location, summary, image, sort_order, created_at FROM projects WHERE is_active = 1 ORDER BY sort_order ASC, created_at DESC');
             echo json_encode($stmt->fetchAll());
         }
         break;
@@ -36,11 +36,11 @@ switch ($method) {
         }
 
         $data = json_decode(file_get_contents('php://input'), true);
-        $stmt = $db->prepare('INSERT INTO projects (title, client, year, value, category, location, summary, image, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $stmt = $db->prepare('INSERT INTO projects (title, client, year, value, category, type, location, summary, image, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
         $stmt->execute([
             $data['title'], $data['client'], $data['year'],
-            $data['value'] ?? null, $data['category'], $data['location'],
-            $data['summary'], $data['image'] ?? null,
+            $data['value'] ?? null, $data['category'], $data['type'] ?? 'Consultancy',
+            $data['location'], $data['summary'], $data['image'] ?? null,
             $data['sort_order'] ?? 0
         ]);
         echo json_encode(['id' => $db->lastInsertId(), 'success' => true]);
@@ -55,11 +55,11 @@ switch ($method) {
         }
 
         $data = json_decode(file_get_contents('php://input'), true);
-        $stmt = $db->prepare('UPDATE projects SET title=?, client=?, year=?, value=?, category=?, location=?, summary=?, image=?, sort_order=? WHERE id=?');
+        $stmt = $db->prepare('UPDATE projects SET title=?, client=?, year=?, value=?, category=?, type=?, location=?, summary=?, image=?, sort_order=? WHERE id=?');
         $stmt->execute([
             $data['title'], $data['client'], $data['year'],
-            $data['value'] ?? null, $data['category'], $data['location'],
-            $data['summary'], $data['image'] ?? null,
+            $data['value'] ?? null, $data['category'], $data['type'] ?? 'Consultancy',
+            $data['location'], $data['summary'], $data['image'] ?? null,
             $data['sort_order'] ?? 0, $data['id']
         ]);
         echo json_encode(['success' => true]);
