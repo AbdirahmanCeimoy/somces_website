@@ -40,21 +40,7 @@ require_once __DIR__ . '/../config/db.php';
 $db = getDB();
 
 $stmt = $db->prepare(
-    'CREATE TABLE IF NOT EXISTS contact_messages (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        email VARCHAR(255) NOT NULL,
-        phone VARCHAR(50),
-        org VARCHAR(255),
-        subject VARCHAR(255),
-        message TEXT NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )'
-);
-$stmt->execute();
-
-$stmt = $db->prepare(
-    'INSERT INTO contact_messages (name, email, phone, org, subject, message) VALUES (?, ?, ?, ?, ?, ?)'
+    'INSERT INTO contact_messages (name, email, phone, organization, subject, message) VALUES (?, ?, ?, ?, ?, ?)'
 );
 $stmt->execute([$name, $email, $phone, $org, $subject, $message]);
 
