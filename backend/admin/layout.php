@@ -40,21 +40,7 @@ function renderHeader(string $title): void {
         <div class="sidebar-brand">
             <div class="sidebar-brand-row">
                 <div class="sidebar-logo">
-                    <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="g-house" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#4A3AAB"/>
-                                <stop offset="1" stop-color="#3BC9D3"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M12 30 L32 10 L52 30 L52 52 Q52 56 48 56 L16 56 Q12 56 12 52 Z" stroke="url(#g-house)" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
-                        <circle cx="32" cy="36" r="12" fill="url(#g-house)"/>
-                        <path d="M37 31 Q33 29 30 31 Q27 33 29.5 35.5 L34 37.5 Q36.5 39 34 41 Q31 43 27 41" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                    </svg>
-                    <div class="sidebar-brand-text">
-                        <h2><span style="color:#a99ade">Som</span><span style="color:#3BC9D3">ces</span></h2>
-                        <small>Admin Panel</small>
-                    </div>
+                    <img src="assets/images/logo.png" alt="SOMCES" class="sidebar-logo-img">
                 </div>
                 <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">
                     <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
@@ -75,9 +61,15 @@ function renderHeader(string $title): void {
                 </a>
             </li>
             <li>
-                <a href="/" target="_blank">
-                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                    <span class="nav-label">View Website</span>
+                <a href="clients.php" class="<?= $currentPage === 'clients' ? 'active' : '' ?>">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    <span class="nav-label">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="messages.php" class="<?= $currentPage === 'messages' ? 'active' : '' ?>">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    <span class="nav-label">Messages</span>
                 </a>
             </li>
             <li>
