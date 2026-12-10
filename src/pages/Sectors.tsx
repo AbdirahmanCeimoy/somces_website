@@ -95,12 +95,9 @@ export default function Sectors() {
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 className="card-dark"
               >
-                <div className="flex items-start gap-3">
-                  <FaLocationDot className="mt-1 h-5 w-5 shrink-0 text-brand-cyan" />
-                  <div>
-                    <div className="font-display text-lg font-bold text-white">{g.region}</div>
-                    <div className="mt-1 text-sm text-white/60">{g.note}</div>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <FaLocationDot className="h-5 w-5 shrink-0 text-brand-cyan" />
+                  <div className="font-display text-lg font-bold text-white">{g.region}</div>
                 </div>
               </motion.div>
             ))}

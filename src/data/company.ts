@@ -51,7 +51,8 @@ export type Service = {
   short: string
   description: string
   deliverables: string[]
-  icon: string // lucide icon name
+  icon: string
+  image: string
 }
 
 export const services: Service[] = [
@@ -60,85 +61,93 @@ export const services: Service[] = [
     title: 'Building & Construction',
     short: 'Residential, commercial, schools, hospitals & markets',
     description:
-      'SOMCES has carried out many construction works since its establishment, including privately owned properties and public services construction.',
+      'SOMCES delivers construction solutions for residential, commercial, and public-sector developments, focusing on quality workmanship, reliable execution, and lasting results.',
     deliverables: [
       'Residential flats',
-      'Commercial Plazas',
-      'Schools and Hospitals',
+      'Commercial plazas',
+      'Schools and hospitals',
       'Shopping markets',
-      'Overhead & underground water tanks',
-      'Housing Society development',
+      'Overhead and underground water tanks',
+      'Housing society development',
     ],
     icon: 'Building2',
+    image: '/images/projects/construction-site.jpeg',
   },
   {
     slug: 'infrastructure',
     title: 'Infrastructure & Roads',
     short: 'Transport planning, pavement, signage',
     description:
-      'Our engineers deliver infrastructure consultancy across transport, route planning, and pavement rehabilitation.',
+      'Our engineers provide infrastructure consultancy and road development solutions, covering transport planning, route design, and pavement rehabilitation.',
     deliverables: [
       'Transport planning',
-      'Route location & planning',
+      'Route location and planning',
       'Rehabilitation and maintenance studies',
       'Geometric and pavement design',
-      'Road furniture, markings & signage',
+      'Road furniture, markings, and signage',
     ],
     icon: 'Milestone',
+    image: '/images/projects/labaale-canal.jpeg',
   },
   {
     slug: 'drilling-water',
     title: 'Drilling & Water Resources',
     short: 'Borehole drilling, WASH, geophysical assessments',
     description:
-      "Our team's intimate knowledge of drilling processes and labor ensures every water-supply project is delivered on-time and to spec.",
+      'Our team delivers water resource development and drilling services, supporting reliable water access through technical assessments, borehole construction, and water distribution systems.',
     deliverables: [
       'Borehole drilling works',
-      'Rehabilitation of boreholes & shallow wells',
-      'Geophysical Assessments & reports',
+      'Rehabilitation of boreholes and shallow wells',
+      'Geophysical assessments and reports',
       'Water distribution systems',
       'Emergency water supply for IDP camps',
     ],
     icon: 'Droplets',
+    image: '/images/projects/el-barde-borehole.jpeg',
   },
   {
-    slug: 'engineering-design',
-    title: 'Engineering Design',
-    short: 'Architectural, structural, MEP & 3D visualization',
+    slug: 'engineering-design-energy',
+    title: 'Engineering Design & Energy Solutions',
+    short: 'Architectural, structural, MEP, 3D visualization, solar & power systems',
     description:
-      'Full-scope engineering design — from concept and massing studies through fully rendered 3D visualization for client review.',
+      'We provide comprehensive engineering design and energy solutions, from architectural and structural drawings to advanced 3D visualizations, renewable energy systems, and reliable power infrastructure.',
     deliverables: [
-      'Architectural Plans / Drawings',
+      'Architectural plans and drawings',
       'Structural detailed drawings',
       'Mechanical & Electrical (MEP) drawings',
       'Project specifications',
-      'Quantity Surveying & cost estimation',
-      '3D visualizations & renders',
+      'Quantity surveying and cost estimation',
+      '3D visualizations and renders',
+      'Solar power system design and installation',
+      'Wind power system design and installation',
+      'Electrical grid design and construction',
+      'Energy efficiency audits and retrofits',
+      'Energy storage system design',
+      'Diesel generator installation and maintenance',
+      'Renewable energy feasibility studies',
     ],
     icon: 'Ruler',
+    image: '/images/projects/iom-ocean-plot.jpeg',
   },
   {
-    slug: 'energy-power',
-    title: 'Energy & Power Solutions & Project Management & Supervision',
-    short: 'Solar, wind, grid, energy audits, CPM planning & QA/QC',
+    slug: 'project-management',
+    title: 'Project Management & Supervision',
+    short: 'Planning, scheduling, on-site supervision & QA/QC',
     description:
-      'A range of energy and power solutions helping businesses, organizations, and communities reduce consumption and improve sustainability.\n\nDetailed project planning using methodologies such as the Critical Path Method (CPM) to keep projects on time and within budget, with on-site supervision from groundworks through finishing.',
+      'We provide professional project planning, coordination, and on-site supervision to ensure construction projects meet agreed timelines, budgets, technical specifications, and quality standards.',
     deliverables: [
-      'Solar power system design & installation',
-      'Wind power system design & installation',
-      'Electrical grid design & construction',
-      'Energy efficiency audits & retrofits',
-      'Energy storage system design',
-      'Diesel generator installation & maintenance',
-      'Renewable energy feasibility studies',
-      'Project planning (CPM)',
-      'On-site construction supervision',
-      'Quality Assurance & Control',
+      'Project planning and scheduling (CPM)',
+      'Construction management',
+      'On-site project supervision',
+      'Quality Assurance and Control (QA/QC)',
       'Stakeholder engagement',
       'Contractor coordination',
-      'Handover & snagging',
+      'Resource and budget management',
+      'Progress monitoring and reporting',
+      'Project handover and snagging',
     ],
-    icon: 'Sun',
+    icon: 'ClipboardCheck',
+    image: '/images/projects/survey-field.jpeg',
   },
 ]
 
@@ -148,6 +157,7 @@ export type Project = {
   year: string
   value?: string
   category: 'Water' | 'Buildings' | 'Energy' | 'Infrastructure' | 'Health' | 'Aviation' | 'Flood'
+  type: 'Construction' | 'Consultancy'
   location: string
   summary: string
   image?: string
@@ -159,6 +169,7 @@ export const projects: Project[] = [
     client: 'Central Bank of Somalia',
     year: 'Mar 2026',
     category: 'Buildings',
+    type: 'Consultancy',
     location: 'Mogadishu',
     summary:
       'Structural assessment and engineering evaluation of the existing Central Bank office building.',
@@ -169,6 +180,7 @@ export const projects: Project[] = [
     client: 'International Organization for Migration (IOM)',
     year: 'Jan – Mar 2026',
     category: 'Buildings',
+    type: 'Construction',
     location: 'Mogadishu',
     summary:
       'Rehabilitation and upgrade of office block staircase and side protection system, CoM & CS Office Blocks, OP Compound, AAIA, Mogadishu.',
@@ -179,6 +191,7 @@ export const projects: Project[] = [
     client: 'Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)',
     year: 'Oct 2025 – Dec 2026',
     category: 'Buildings',
+    type: 'Consultancy',
     location: 'Somalia',
     summary:
       'Framework architectural and engineering services contract supporting development programming.',
@@ -189,6 +202,7 @@ export const projects: Project[] = [
     client: 'Blue Light General Services',
     year: '2025',
     category: 'Buildings',
+    type: 'Consultancy',
     location: 'Mogadishu',
     summary:
       "Engineering design and assessment for Somalia's largest sports complex: main stadium, aquatics centre, training pitches, hospitality precinct.",
@@ -199,6 +213,7 @@ export const projects: Project[] = [
     client: 'In-house design portfolio',
     year: '2024',
     category: 'Aviation',
+    type: 'Consultancy',
     location: 'Somalia',
     summary:
       'Full terminal design including apron and aircraft-stand layout, runway design, and passenger check-in hall interior concepts.',
@@ -209,6 +224,7 @@ export const projects: Project[] = [
     client: 'Gargaar Relief and Development Organization',
     year: 'Jan 2024 – May 2026',
     category: 'Buildings',
+    type: 'Consultancy',
     location: 'Baidoa',
     summary:
       'Architectural and engineering design plus construction supervision of GREDO new office in Baidoa.',
@@ -219,6 +235,7 @@ export const projects: Project[] = [
     client: 'FAO',
     year: 'Aug 2023',
     category: 'Infrastructure',
+    type: 'Construction',
     location: 'Jowhar, Hirshabelle',
     summary:
       'Rehabilitation of Labaale Secondary Canals in Jowhar — part of broader irrigation and WASH programming.',
@@ -229,6 +246,7 @@ export const projects: Project[] = [
     client: 'Ministry of Agriculture & Irrigation (Hirshabelle)',
     year: 'Jul – Oct 2023',
     category: 'Flood',
+    type: 'Consultancy',
     location: 'Hiran & Middle Shabelle',
     summary:
       'Rapid field assessment, technical drawings, BoQs and tender documents for flood mitigation along the Shabelle River.',
@@ -239,6 +257,7 @@ export const projects: Project[] = [
     client: 'Real Estate Investment Company (RICOM)',
     year: '2023 – 2026',
     category: 'Buildings',
+    type: 'Consultancy',
     location: 'Mogadishu',
     summary:
       'Consultancy service contract for the provision of engineering design and construction supervision of the JCC Tower in Mogadishu.',
@@ -249,26 +268,62 @@ export const projects: Project[] = [
     client: 'Somali Red Crescent Society (SRCS)',
     year: 'Dec 2022',
     category: 'Health',
+    type: 'Consultancy',
     location: 'Mogadishu',
     summary:
       'Engineering drawings, BoQs and tendering documents for rehabilitation of Maternity and Fistula wards.',
     image: '/images/projects/keysaney-hospital.jpeg',
   },
   {
+    title: 'IOM Ocean Plot — Electrical & Solar Optimization',
+    client: 'International Organization for Migration (IOM)',
+    year: 'Jan – Mar 2026',
+    category: 'Energy',
+    type: 'Consultancy',
+    location: 'Somalia',
+    summary:
+      'Technical assessment and design for relocation and optimization of electrical infrastructure and solar power integration.',
+    image: '/images/projects/iom-ocean-plot.jpeg',
+  },
+  {
+    title: 'Kahda District IDP Camp — Shelter Planning',
+    client: 'Human Appeal, Somalia',
+    year: 'Apr – Oct 2020',
+    category: 'Buildings',
+    type: 'Consultancy',
+    location: 'Mogadishu',
+    summary:
+      'Shelter technical planning for designing and budgeting a new IDP camp at Kahda District, Mogadishu.',
+    image: '/images/projects/team-site.jpeg',
+  },
+  {
     title: 'SCAA Aden Abdulle International Airport — Rehabilitation',
     client: 'Somali Civil Aviation Authority',
     year: '2020',
     category: 'Aviation',
+    type: 'Consultancy',
     location: 'Mogadishu',
     summary:
       'Engineering consulting services for rehabilitation of SCAA buildings at Aden Abdulle International Airport.',
     image: '/images/projects/airport-checkin.jpeg',
   },
   {
+    title: 'CEEL Xagar Water Supply System',
+    client: 'UNICEF',
+    year: 'Aug 2021',
+    category: 'Water',
+    type: 'Construction',
+    location: 'Mudug, Puntland',
+    summary:
+      'Drilling and equipping of boreholes and construction of water-supply system components in CEEL Xagar.',
+    image: '/images/projects/power-generator.jpeg',
+  },
+  {
     title: 'Elevated Water & Second Borehole',
     client: 'Somali Stability Fund (SSF)',
     year: 'Dec 2019',
     category: 'Water',
+    type: 'Construction',
     location: 'Somalia',
     summary:
       'Drilling, casing, capping and equipping of a second new borehole and construction of elevated water tank.',
@@ -279,6 +334,7 @@ export const projects: Project[] = [
     client: 'UNICEF',
     year: 'Dec 2019',
     category: 'Water',
+    type: 'Construction',
     location: 'Bari, Puntland',
     summary:
       'Drilling and equipping of boreholes and construction of water-supply system components.',
@@ -289,6 +345,7 @@ export const projects: Project[] = [
     client: 'UNDP',
     year: 'Apr 2018',
     category: 'Water',
+    type: 'Construction',
     location: 'El Barde',
     summary:
       'Civil works including borehole drilling and auxiliary infrastructure in El Barde.',
@@ -394,10 +451,10 @@ export const sectors = [
 ]
 
 export const geographicCoverage = [
-  { region: 'Banaadir', note: 'Mogadishu' },
-  { region: 'Hirshabelle', note: 'Hiran & Middle Shabelle' },
-  { region: 'South West State', note: 'Baidoa' },
-  { region: 'Jubbaland State', note: 'Jubbaland' },
-  { region: 'Galmudug State', note: 'Galmudug' },
-  { region: 'Puntland', note: 'Bari & Mudug' },
+  { region: 'Banaadir' },
+  { region: 'Hirshabelle' },
+  { region: 'South West State' },
+  { region: 'Jubbaland State' },
+  { region: 'Galmudug State' },
+  { region: 'Puntland' },
 ]

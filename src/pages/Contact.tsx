@@ -33,7 +33,8 @@ export default function Contact() {
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('sending')
-    const data = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const data = new FormData(form)
     const payload = {
       name: String(data.get('name') ?? ''),
       email: String(data.get('email') ?? ''),
@@ -51,7 +52,8 @@ export default function Contact() {
       })
       if (res.ok) {
         setStatus('sent')
-        e.currentTarget.reset()
+        form.reset()
+        setTimeout(() => setStatus('idle'), 4000)
       } else {
         throw new Error()
       }
@@ -60,6 +62,8 @@ export default function Contact() {
       const body = `From: ${n}${org ? ` (${org})` : ''}\n\n${message}`
       window.location.href = `mailto:${company.emails[0]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       setStatus('sent')
+      form.reset()
+      setTimeout(() => setStatus('idle'), 4000)
     }
   }
 
