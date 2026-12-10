@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { FaBuilding, FaDroplet, FaSolarPanel, FaWater, FaPlaneUp, FaHospital, FaCampground, FaRoad } from 'react-icons/fa6'
 import { useProjects } from '@/hooks/useProjects'
 
@@ -19,6 +19,7 @@ function slugify(title: string) {
 }
 
 const categories = ['All', 'Water', 'Buildings', 'Energy', 'Infrastructure', 'Health', 'Aviation', 'Flood'] as const
+const serviceTypes = ['All', 'Consultancy', 'Construction'] as const
 
 function PageHero() {
   return (
@@ -47,10 +48,25 @@ function PageHero() {
 export default function Projects() {
   const { projects } = useProjects()
   const [cat, setCat] = useState<(typeof categories)[number]>('All')
-  const filtered = useMemo(
-    () => (cat === 'All' ? projects : projects.filter((p) => p.category === cat)),
-    [cat, projects],
-  )
+  const [svcType, setSvcType] = useState<(typeof serviceTypes)[number]>('All')
+  const filtered = useMemo(() => {
+    let list = projects
+    if (cat !== 'All') list = list.filter((p) => p.category === cat)
+    if (svcType !== 'All') list = list.filter((p) => p.type === svcType)
+    return list
+  }, [cat, svcType, projects])
+
+  const byType = useMemo(() => {
+    const base = cat === 'All' ? projects : projects.filter((p) => p.category === cat)
+    return (t: (typeof serviceTypes)[number]) =>
+      t === 'All' ? base.length : base.filter((p) => p.type === t).length
+  }, [cat, projects])
+
+  const byCat = useMemo(() => {
+    const base = svcType === 'All' ? projects : projects.filter((p) => p.type === svcType)
+    return (c: (typeof categories)[number]) =>
+      c === 'All' ? base.length : base.filter((p) => p.category === c).length
+  }, [svcType, projects])
 
   return (
     <>
@@ -58,10 +74,37 @@ export default function Projects() {
 
       <section className="section bg-white">
         <div className="container-x">
-          {/* Filter pills */}
+          {/* Service type toggle */}
+          <div className="mb-5 flex items-center gap-3">
+            <span className="shrink-0 text-xs font-semibold uppercase tracking-widest text-ink-muted">Service</span>
+            <div className="inline-flex shrink-0 overflow-hidden rounded-full border border-brand-indigo/20">
+              {serviceTypes.map((t) => {
+                const count = byType(t)
+                const active = svcType === t
+                return (
+                  <button
+                    key={t}
+                    onClick={() => setSvcType(t)}
+                    className={`whitespace-nowrap px-4 py-2 text-xs font-semibold transition-all sm:px-5 ${
+                      active
+                        ? 'bg-brand-indigo text-white'
+                        : 'bg-white text-ink-soft hover:bg-brand-indigo-50 hover:text-brand-indigo'
+                    }`}
+                  >
+                    {t}
+                    <span className={`ml-1 text-[10px] sm:ml-1.5 ${active ? 'text-white/60' : 'text-ink-muted'}`}>
+                      {count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Sector filter pills */}
           <div className="flex flex-wrap items-center gap-2 border-b border-black/5 pb-6">
-            {categories.map((c) => {
-              const count = c === 'All' ? projects.length : projects.filter((p) => p.category === c).length
+            {categories.filter((c) => c === 'All' || byCat(c) > 0).map((c) => {
+              const count = byCat(c)
               const active = cat === c
               return (
                 <button
@@ -87,22 +130,14 @@ export default function Projects() {
             })}
           </div>
 
-          <AnimatePresence mode="popLayout">
-            <motion.div
-              key={cat}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-            >
-              {filtered.map((p, i) => (
-                <motion.article
-                  key={p.title}
-                  layout
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: i * 0.03 }}
-                >
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((p, i) => (
+              <motion.article
+                key={`${p.title}-${cat}-${svcType}`}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: i * 0.03 }}
+              >
                   <Link
                     to={`/projects/${slugify(p.title)}`}
                     className="group flex h-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white transition-all hover:border-brand-indigo/15 hover:shadow-soft"
@@ -118,9 +153,18 @@ export default function Projects() {
                         )})()
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                      <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                        <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
-                        {p.category}
+                      <div className="absolute left-5 top-5 flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
+                          {p.category}
+                        </span>
+                        <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm ${
+                          p.type === 'Construction'
+                            ? 'bg-amber-500/80 text-white'
+                            : 'bg-brand-cyan/80 text-white'
+                        }`}>
+                          {p.type}
+                        </span>
                       </div>
                       <div className="absolute inset-x-5 bottom-5 text-white">
                         <div className="text-xs font-semibold uppercase tracking-widest text-brand-cyan">
@@ -143,10 +187,9 @@ export default function Projects() {
                       </div>
                     </div>
                   </Link>
-                </motion.article>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
     </>

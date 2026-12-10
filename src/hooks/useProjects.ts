@@ -20,6 +20,7 @@ export function useProjects() {
           year: r.year ?? '',
           value: r.value || undefined,
           category: r.category as Project['category'],
+          type: (r.type as Project['type']) || 'Consultancy',
           location: r.location ?? '',
           summary: r.summary ?? '',
           image: r.image || undefined,

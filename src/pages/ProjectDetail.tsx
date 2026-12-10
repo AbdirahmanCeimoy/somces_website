@@ -60,9 +60,18 @@ export default function ProjectDetail() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-cyan backdrop-blur-sm">
-                <Icon className="h-3.5 w-3.5" />
-                {project.category}
+              <div className="inline-flex items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-cyan backdrop-blur-sm">
+                  <Icon className="h-3.5 w-3.5" />
+                  {project.category}
+                </span>
+                <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wider backdrop-blur-sm ${
+                  project.type === 'Construction'
+                    ? 'bg-amber-500/80 text-white'
+                    : 'bg-brand-cyan/80 text-white'
+                }`}>
+                  {project.type}
+                </span>
               </div>
               <h1 className="heading-lg mt-5 text-white">{project.title}</h1>
               <p className="mx-auto mt-4 max-w-2xl text-lg text-white/70">{project.summary}</p>
