@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import {
   FaBuilding, FaDroplet, FaSolarPanel, FaCompassDrafting,
-  FaRoad, FaCircleCheck,
+  FaRoad, FaCircleCheck, FaClipboardCheck,
 } from 'react-icons/fa6'
 import SectionHeading from '@/components/SectionHeading'
 import { services } from '@/data/company'
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Building2: FaBuilding, Droplets: FaDroplet, Sun: FaSolarPanel, Ruler: FaCompassDrafting,
-  Milestone: FaRoad,
+  Milestone: FaRoad, ClipboardCheck: FaClipboardCheck,
 }
 
 function PageHero() {
@@ -28,8 +28,8 @@ function PageHero() {
             <span className="text-brand-cyan">Full project lifecycle.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
-            An integrated range of consultancy, design and construction-related services — from
-            feasibility and design through tendering, construction supervision and handover.
+            Explore the range of professional services SOMCES provides, from construction and
+            infrastructure development to engineering, energy solutions, and project management.
           </p>
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function Services() {
               align="center"
               kicker="Capabilities"
               title={<>Each service, <span className="text-gradient">end-to-end.</span></>}
-              subtitle="Click any service for the deliverables SOMCES provides and the clients we typically serve."
+              subtitle="Explore the deliverables SOMCES provides and the clients we typically serve."
             />
           </div>
 
@@ -68,10 +68,16 @@ export default function Services() {
                   className="scroll-mt-28 grid gap-10 lg:grid-cols-12 lg:items-center"
                 >
                   <div className={`lg:col-span-5 ${even ? '' : 'lg:order-2'}`}>
-                    <div className="rounded-3xl bg-brand-indigo p-10 text-white aspect-[4/3]">
-                      <div className="flex h-full flex-col">
-                        <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15">
-                          <Icon className="h-8 w-8" />
+                    <div className="group relative overflow-hidden rounded-3xl aspect-[4/3]">
+                      <img
+                        src={s.image}
+                        alt={s.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-brand-indigo/90 via-brand-indigo/40 to-transparent" />
+                      <div className="absolute inset-0 flex flex-col p-10 text-white">
+                        <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
+                          <Icon className="h-7 w-7" />
                         </div>
                         <div className="mt-auto">
                           <div className="font-display text-xs font-bold uppercase tracking-widest text-white/70">
