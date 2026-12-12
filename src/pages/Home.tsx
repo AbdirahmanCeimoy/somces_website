@@ -17,8 +17,9 @@ import {
 import SectionHeading from '@/components/SectionHeading'
 import AnimatedCounter from '@/components/AnimatedCounter'
 import HeroSlider from '@/components/HeroSlider'
-import { company, services, clients, sectors } from '@/data/company'
+import { company, services, sectors } from '@/data/company'
 import { useProjects } from '@/hooks/useProjects'
+import { useClients } from '@/hooks/useClients'
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Building2: FaBuilding, Droplets: FaDroplet, Sun: FaSolarPanel, Ruler: FaCompassDrafting,
@@ -341,6 +342,7 @@ function SectorsBand() {
 }
 
 function ClientsWall() {
+  const clients = useClients()
   return (
     <section className="section bg-white">
       <div className="container-x">
@@ -364,12 +366,16 @@ function ClientsWall() {
               key={c.name}
               className="flex h-28 items-center justify-center rounded-2xl border border-black/5 bg-white p-5 transition-all duration-300 hover:border-brand-indigo/15 hover:shadow-soft hover:-translate-y-0.5"
             >
-              <img
-                src={c.logo}
-                alt={c.name}
-                loading="lazy"
-                className="max-h-16 max-w-[140px] object-contain"
-              />
+              {c.logo ? (
+                <img
+                  src={c.logo}
+                  alt={c.name}
+                  loading="lazy"
+                  className="max-h-16 max-w-[140px] object-contain"
+                />
+              ) : (
+                <span className="font-display text-sm font-bold text-ink-muted">{c.name}</span>
+              )}
             </div>
           ))}
         </div>
