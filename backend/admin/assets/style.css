@@ -161,7 +161,6 @@ body {
   display: flex;
   flex-direction: column;
   transition: width 0.25s ease;
-  overflow: hidden;
 }
 
 .sidebar.collapsed {
@@ -169,38 +168,22 @@ body {
 }
 
 .sidebar-brand {
-  padding: 12px 12px 14px;
+  padding: 16px 16px 14px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
   color: white;
   white-space: nowrap;
   overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
 .sidebar.collapsed .sidebar-brand {
-  padding: 10px 0 14px;
-  display: flex;
+  padding: 14px 0;
   justify-content: center;
-}
-
-.sidebar.collapsed .sidebar-brand-row {
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-
-.sidebar.collapsed .sidebar-toggle {
-  display: none;
 }
 
 .sidebar.collapsed .sidebar-logo {
   cursor: pointer;
-}
-
-.sidebar-brand-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
 }
 
 .sidebar-logo {
@@ -228,6 +211,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .sidebar-nav li:last-child {
@@ -283,32 +267,41 @@ body {
   flex-shrink: 0;
 }
 
-/* Sidebar toggle */
+/* Sidebar toggle — floating edge button */
 .sidebar-toggle {
+  position: absolute;
+  top: 28px;
+  right: -14px;
+  z-index: 51;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 28px;
   height: 28px;
   padding: 0;
-  background: rgba(255,255,255,0.08);
-  border: none;
-  border-radius: 7px;
+  background: var(--cyan);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
   cursor: pointer;
-  color: rgba(255,255,255,0.5);
-  transition: all 0.2s;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  transition: all 0.25s ease;
   flex-shrink: 0;
 }
 
 .sidebar-toggle:hover {
-  background: rgba(59,201,211,0.2);
-  color: var(--cyan);
+  background: var(--indigo);
+  transform: scale(1.12);
 }
 
 .sidebar-toggle svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   transition: transform 0.25s ease;
+}
+
+.sidebar.collapsed .sidebar-toggle {
+  right: -14px;
 }
 
 .sidebar.collapsed .sidebar-toggle svg {
