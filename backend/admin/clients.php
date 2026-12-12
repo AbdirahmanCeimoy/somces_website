@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 }
 
-$clients = $db->query('SELECT * FROM clients WHERE is_active = 1 ORDER BY sort_order ASC')->fetchAll();
+$clients = $db->query('SELECT * FROM clients WHERE is_active = 1 ORDER BY id DESC')->fetchAll();
 
 renderHeader('Clients');
 ?>
