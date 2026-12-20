@@ -68,7 +68,7 @@ export default function ProjectDetail() {
                 <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wider backdrop-blur-sm ${
                   project.type === 'Construction'
                     ? 'bg-amber-500/80 text-white'
-                    : 'bg-brand-cyan/80 text-white'
+                    : 'bg-brand-indigo/80 text-white'
                 }`}>
                   {project.type}
                 </span>

@@ -101,7 +101,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               {[
                 { icon: FaWhatsapp, href: 'https://wa.me/252615180870', label: 'WhatsApp' },
-                { icon: FaFacebookF, href: '#', label: 'Facebook' },
+                { icon: FaFacebookF, href: 'https://www.facebook.com/share/p/19Nc2t2Dzr/', label: 'Facebook' },
                 { icon: FaLinkedinIn, href: '#', label: 'LinkedIn' },
               ].map((s) => (
                 <a

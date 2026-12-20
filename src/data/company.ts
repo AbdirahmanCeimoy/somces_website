@@ -38,10 +38,9 @@ export const company = {
     },
   ],
   stats: [
-    { value: '15+', label: 'Years in Business' },
-    { value: '500+', label: 'Projects Delivered' },
-    { value: '25+', label: 'Trusted Clients' },
-    { value: '6', label: 'Federal States Covered' },
+    { value: '500+', label: 'Projects Completed' },
+    { value: '15+', label: 'Years of Experience' },
+    { value: '24/7', label: 'Customer Support' },
   ],
 }
 
