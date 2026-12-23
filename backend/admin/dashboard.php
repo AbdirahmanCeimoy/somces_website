@@ -13,6 +13,11 @@ try {
     $unreadMessages = $db->query('SELECT COUNT(*) FROM contact_messages WHERE is_read = 0')->fetchColumn();
 } catch (PDOException $e) {}
 
+$newApplications = 0;
+try {
+    $newApplications = $db->query("SELECT COUNT(*) FROM cv_applications WHERE status = 'new'")->fetchColumn();
+} catch (PDOException $e) {}
+
 $recentProjects = $db->query('SELECT * FROM projects WHERE is_active = 1 ORDER BY created_at DESC LIMIT 5')->fetchAll();
 
 renderHeader('Dashboard');
@@ -46,6 +51,12 @@ renderHeader('Dashboard');
     <div class="stat-card" style="border-color:var(--danger); background:#FFF5F5;">
         <div class="stat-value" style="color:var(--danger);"><?= $unreadMessages ?></div>
         <div class="stat-label"><a href="messages.php" style="color:var(--danger); text-decoration:none;">Unread Messages &rsaquo;</a></div>
+    </div>
+    <?php endif; ?>
+    <?php if ($newApplications > 0): ?>
+    <div class="stat-card" style="border-color:var(--indigo); background:#EEF2FF;">
+        <div class="stat-value" style="color:var(--indigo);"><?= $newApplications ?></div>
+        <div class="stat-label"><a href="cv-applications.php" style="color:var(--indigo); text-decoration:none;">New CV Applications &rsaquo;</a></div>
     </div>
     <?php endif; ?>
 </div>
