@@ -8,7 +8,7 @@ import { company, team } from '@/data/company'
 
 function PageHero() {
   return (
-    <section className="relative isolate overflow-hidden pt-20 pb-14 lg:pt-24 lg:pb-20">
+    <section className="relative isolate overflow-hidden pt-20 pb-10 lg:pt-24 lg:pb-14">
       <div className="absolute inset-0 -z-10">
         <img src="/images/team/meeting.jpeg" alt="" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-brand-indigo/70 via-brand-indigo/60 to-brand-cyan/50" />
@@ -58,7 +58,7 @@ function VisionMission() {
     { icon: FaCompass, kicker: 'Mission', body: company.mission },
   ]
   return (
-    <section id="values" className="section bg-white">
+    <section id="values" className="relative bg-white py-10 sm:py-14">
       <div className="container-x grid gap-6 lg:grid-cols-2">
         {items.map((it, i) => {
           const Icon = it.icon
@@ -110,7 +110,7 @@ function VisionMission() {
 
 function CoreValues() {
   return (
-    <section className="section relative bg-surface-alt">
+    <section className="relative bg-surface-alt py-10 sm:py-14">
       <div className="pointer-events-none absolute inset-0 dot-pattern opacity-40" />
       <div className="container-x relative">
         <div className="text-center">
@@ -162,7 +162,7 @@ function OrgStructure() {
     { title: 'Finance & Administration', desc: 'Financial management, HR, procurement & compliance' },
   ]
   return (
-    <section id="structure" className="section bg-white">
+    <section id="structure" className="relative bg-white py-10 sm:py-14">
       <div className="container-x">
         <div className="text-center">
           <SectionHeading
@@ -207,7 +207,7 @@ function OrgStructure() {
 
 function Team() {
   return (
-    <section id="team" className="section relative bg-surface-alt">
+    <section id="team" className="relative bg-surface-alt py-10 sm:py-14">
       <div className="pointer-events-none absolute inset-0 dot-pattern opacity-30" />
       <div className="container-x relative">
         <div className="text-center">
@@ -259,7 +259,7 @@ function Team() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative mt-16 overflow-hidden rounded-3xl bg-brand-indigo p-10 text-white sm:p-14"
+          className="relative mt-10 overflow-hidden rounded-3xl bg-brand-indigo p-10 text-white sm:p-14"
         >
           <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-brand-cyan/[0.08] blur-3xl" />
           <div className="pointer-events-none absolute -left-10 -bottom-10 h-40 w-40 rounded-full bg-white/[0.04] blur-2xl" />
