@@ -73,12 +73,38 @@ export default function CareersSubmitCV() {
   })
   const [file, setFile] = useState<File | null>(null)
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
-    setForm({ fullName: '', email: '', phone: '', discipline: '', experience: '', message: '' })
-    setFile(null)
+    setLoading(true)
+    setError('')
+
+    const data = new FormData()
+    data.append('fullName', form.fullName)
+    data.append('email', form.email)
+    data.append('phone', form.phone)
+    data.append('discipline', form.discipline)
+    data.append('experience', form.experience)
+    data.append('message', form.message)
+    if (file) data.append('cv', file)
+
+    try {
+      const res = await fetch('/backend/api/cv-submit.php', {
+        method: 'POST',
+        body: data,
+      })
+      const result = await res.json()
+      if (!res.ok) throw new Error(result.error || 'Submission failed')
+      setSubmitted(true)
+      setForm({ fullName: '', email: '', phone: '', discipline: '', experience: '', message: '' })
+      setFile(null)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -259,8 +285,18 @@ export default function CareersSubmitCV() {
                   </div>
                 </div>
 
-                <button type="submit" className="btn-primary mt-8 inline-flex w-full justify-center py-3.5 text-base">
-                  Submit Application <ArrowUpRight className="h-5 w-5" />
+                {error && (
+                  <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    {error}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary mt-8 inline-flex w-full justify-center py-3.5 text-base disabled:opacity-60"
+                >
+                  {loading ? 'Submitting…' : 'Submit Application'} {!loading && <ArrowUpRight className="h-5 w-5" />}
                 </button>
               </motion.form>
             )}

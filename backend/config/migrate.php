@@ -29,4 +29,19 @@ $db->exec("CREATE TABLE IF NOT EXISTS contact_messages (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 echo "Created contact_messages table.\n";
 
+// Create cv_applications table
+$db->exec("CREATE TABLE IF NOT EXISTS cv_applications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(100) NOT NULL,
+    discipline VARCHAR(100) NOT NULL,
+    experience_years INT DEFAULT 0,
+    cv_file VARCHAR(500) DEFAULT NULL,
+    cover_note TEXT DEFAULT NULL,
+    status ENUM('new','reviewed','shortlisted','rejected') NOT NULL DEFAULT 'new',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+echo "Created cv_applications table.\n";
+
 echo "\nMigration complete!\n";
