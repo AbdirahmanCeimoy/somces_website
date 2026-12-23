@@ -37,11 +37,8 @@ const navItems: NavItem[] = [
     to: '/services',
     dropdown: [
       { label: 'All Services', to: '/services' },
-      { label: 'Building Construction', to: '/services#building-construction' },
-      { label: 'Infrastructure', to: '/services#infrastructure' },
-      { label: 'Drilling & Water', to: '/services#drilling-water' },
-      { label: 'Engineering, Design & Energy', to: '/services#engineering-design-energy' },
-      { label: 'Project Management', to: '/services#project-management' },
+      { label: 'Construction Services', to: '/services/construction' },
+      { label: 'Consultancy Services', to: '/services/consultancy' },
     ],
   },
   { label: 'Clients', to: '/clients' },
