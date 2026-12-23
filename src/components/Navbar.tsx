@@ -28,8 +28,8 @@ const navItems: NavItem[] = [
     to: '/projects',
     dropdown: [
       { label: 'All Projects', to: '/projects' },
-      { label: 'Construction Projects', to: '/projects#construction' },
-      { label: 'Consultancy Projects', to: '/projects#consultancy' },
+      { label: 'Construction Projects', to: '/projects/construction' },
+      { label: 'Consultancy Projects', to: '/projects/consultancy' },
     ],
   },
   {
