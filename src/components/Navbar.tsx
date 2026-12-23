@@ -27,7 +27,6 @@ const navItems: NavItem[] = [
     label: 'Projects',
     to: '/projects',
     dropdown: [
-      { label: 'All Projects', to: '/projects' },
       { label: 'Construction Projects', to: '/projects/construction' },
       { label: 'Consultancy Projects', to: '/projects/consultancy' },
     ],
@@ -36,7 +35,6 @@ const navItems: NavItem[] = [
     label: 'Services',
     to: '/services',
     dropdown: [
-      { label: 'All Services', to: '/services' },
       { label: 'Construction Services', to: '/services/construction' },
       { label: 'Consultancy Services', to: '/services/consultancy' },
     ],
