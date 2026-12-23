@@ -128,7 +128,7 @@ export default function Clients() {
                         src={c.logo}
                         alt={c.name}
                         loading="lazy"
-                        className="max-h-16 max-w-[140px] object-contain logo-grayscale"
+                        className="max-h-16 max-w-[140px] object-contain"
                       />
                     ) : (
                       <span className="font-display text-sm font-bold text-ink-muted transition-colors duration-300 group-hover:text-brand-indigo">

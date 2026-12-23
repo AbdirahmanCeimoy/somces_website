@@ -484,7 +484,7 @@ function ClientsWall() {
             {[...clients, ...clients].map((c, idx) => (
               <div
                 key={`${c.name}-${idx}`}
-                className="logo-grayscale mx-3 flex h-28 w-44 flex-shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-white p-5"
+                className="mx-3 flex h-28 w-44 flex-shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-white p-5"
               >
                 {c.logo ? (
                   <img

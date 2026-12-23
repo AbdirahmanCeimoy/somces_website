@@ -71,7 +71,7 @@ export default function ClientsPrivate() {
                     src={c.logo}
                     alt={c.name}
                     loading="lazy"
-                    className="max-h-20 max-w-[160px] object-contain logo-grayscale"
+                    className="max-h-20 max-w-[160px] object-contain"
                   />
                 ) : (
                   <span className="font-display text-sm font-bold text-ink-muted transition-colors duration-300 group-hover:text-brand-indigo">
