@@ -21,6 +21,10 @@ import AboutTeam from './pages/AboutTeam'
 import Contact from './pages/Contact'
 import ProjectDetail from './pages/ProjectDetail'
 import Clients from './pages/Clients'
+import ClientsGovernment from './pages/ClientsGovernment'
+import ClientsInternational from './pages/ClientsInternational'
+import ClientsNGOs from './pages/ClientsNGOs'
+import ClientsPrivate from './pages/ClientsPrivate'
 import Careers from './pages/Careers'
 import CareersOpenings from './pages/CareersOpenings'
 import CareersWhyJoin from './pages/CareersWhyJoin'
@@ -53,6 +57,10 @@ function AnimatedRoutes() {
           <Route path="/about/team" element={<AboutTeam />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/clients" element={<Clients />} />
+          <Route path="/clients/government" element={<ClientsGovernment />} />
+          <Route path="/clients/international" element={<ClientsInternational />} />
+          <Route path="/clients/ngos" element={<ClientsNGOs />} />
+          <Route path="/clients/private" element={<ClientsPrivate />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/careers/openings" element={<CareersOpenings />} />
           <Route path="/careers/why-join" element={<CareersWhyJoin />} />
