@@ -26,6 +26,9 @@ import ClientsInternational from './pages/ClientsInternational'
 import ClientsNGOs from './pages/ClientsNGOs'
 import ClientsPrivate from './pages/ClientsPrivate'
 import Careers from './pages/Careers'
+import CareersOpenings from './pages/CareersOpenings'
+import CareersWhyJoin from './pages/CareersWhyJoin'
+import CareersSubmitCV from './pages/CareersSubmitCV'
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -59,6 +62,9 @@ function AnimatedRoutes() {
           <Route path="/clients/ngos" element={<ClientsNGOs />} />
           <Route path="/clients/private" element={<ClientsPrivate />} />
           <Route path="/careers" element={<Careers />} />
+          <Route path="/careers/openings" element={<CareersOpenings />} />
+          <Route path="/careers/why-join" element={<CareersWhyJoin />} />
+          <Route path="/careers/submit" element={<CareersSubmitCV />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </motion.div>

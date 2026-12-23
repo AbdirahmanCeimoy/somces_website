@@ -56,9 +56,9 @@ const navItems: NavItem[] = [
     label: 'Careers',
     to: '/careers',
     dropdown: [
-      { label: 'Current Openings', to: '/careers#openings' },
-      { label: 'Why Join SOMCES', to: '/careers#why-join' },
-      { label: 'Submit Your CV', to: '/careers#submit' },
+      { label: 'Current Openings', to: '/careers/openings' },
+      { label: 'Why Join SOMCES', to: '/careers/why-join' },
+      { label: 'Submit Your CV', to: '/careers/submit' },
     ],
   },
   { label: 'Contact Us', to: '/contact' },
