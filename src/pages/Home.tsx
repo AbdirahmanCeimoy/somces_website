@@ -1,6 +1,16 @@
+import { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
+
+const heroImages = [
+  '/images/projects/jcc-tower.jpeg',
+  '/images/projects/central-bank.jpeg',
+  '/images/projects/mogadishu-stadium.jpeg',
+  '/images/projects/ugaas-noor-airport.jpeg',
+  '/images/projects/keysaney-hospital.jpeg',
+  '/images/projects/giz-engineering.jpeg',
+]
 
 function slugify(title: string) {
   return title
@@ -26,6 +36,74 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Waves: FaWater, Plane: FaPlaneUp, Milestone: FaRoad, HeartPulse: FaHospital,
   Tent: FaCampground,
   Building: FaBuilding, Briefcase: FaBriefcase, PenRuler: FaCompassDrafting,
+}
+
+function HeroSlideshow() {
+  const [current, setCurrent] = useState(0)
+
+  const next = useCallback(() => {
+    setCurrent((prev) => (prev + 1) % heroImages.length)
+  }, [])
+
+  useEffect(() => {
+    const timer = setInterval(next, 4000)
+    return () => clearInterval(timer)
+  }, [next])
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 50, scale: 0.95 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.9, delay: 0.2 }}
+      className="relative"
+    >
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl shadow-brand-indigo/10 sm:aspect-[3/4] lg:aspect-auto lg:h-[520px]">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={current}
+            src={heroImages[current]}
+            alt="SOMCES project"
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.8, ease: 'easeInOut' }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </AnimatePresence>
+
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+          {heroImages.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                i === current
+                  ? 'w-6 bg-white'
+                  : 'w-2 bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0.5 }}
+        className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-3xl bg-gradient-to-br from-brand-indigo/15 to-brand-cyan/10"
+      />
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -top-3 -right-3 h-6 w-6 rounded-full bg-brand-cyan/30"
+      />
+      <motion.div
+        animate={{ y: [0, 6, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="absolute -bottom-2 -left-2 h-4 w-4 rounded-full bg-brand-indigo/20"
+      />
+    </motion.div>
+  )
 }
 
 function Hero() {
@@ -151,37 +229,8 @@ function Hero() {
             </motion.div>
           </div>
 
-          {/* Right — image */}
-          <motion.div
-            initial={{ opacity: 0, x: 50, scale: 0.95 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="group overflow-hidden rounded-3xl shadow-xl shadow-brand-indigo/10">
-              <img
-                src="/images/projects/jcc-tower.jpeg"
-                alt="SOMCES construction project"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-3xl bg-gradient-to-br from-brand-indigo/15 to-brand-cyan/10"
-            />
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-3 -right-3 h-6 w-6 rounded-full bg-brand-cyan/30"
-            />
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              className="absolute -bottom-2 -left-2 h-4 w-4 rounded-full bg-brand-indigo/20"
-            />
-          </motion.div>
+          {/* Right — image slideshow */}
+          <HeroSlideshow />
         </div>
       </div>
     </section>
