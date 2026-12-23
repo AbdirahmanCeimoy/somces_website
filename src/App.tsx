@@ -11,6 +11,9 @@ import Services from './pages/Services'
 import Projects from './pages/Projects'
 import Sectors from './pages/Sectors'
 import About from './pages/About'
+import AboutVision from './pages/AboutVision'
+import AboutOrganization from './pages/AboutOrganization'
+import AboutTeam from './pages/AboutTeam'
 import Contact from './pages/Contact'
 import ProjectDetail from './pages/ProjectDetail'
 import Clients from './pages/Clients'
@@ -34,6 +37,9 @@ function AnimatedRoutes() {
           <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="/sectors" element={<Sectors />} />
           <Route path="/about" element={<About />} />
+          <Route path="/about/vision" element={<AboutVision />} />
+          <Route path="/about/organization" element={<AboutOrganization />} />
+          <Route path="/about/team" element={<AboutTeam />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/clients" element={<Clients />} />
           <Route path="/careers" element={<Careers />} />

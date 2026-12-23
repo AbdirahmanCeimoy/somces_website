@@ -18,9 +18,9 @@ const navItems: NavItem[] = [
     to: '/about',
     dropdown: [
       { label: 'About Us', to: '/about' },
-      { label: 'Vision, Mission & Values', to: '/about#values' },
-      { label: 'Organization Structure', to: '/about#structure' },
-      { label: 'Our Team', to: '/about#team' },
+      { label: 'Vision, Mission & Values', to: '/about/vision' },
+      { label: 'Organization Structure', to: '/about/organization' },
+      { label: 'Our Team', to: '/about/team' },
     ],
   },
   {
