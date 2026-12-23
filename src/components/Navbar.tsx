@@ -39,17 +39,7 @@ const navItems: NavItem[] = [
       { label: 'Consultancy Services', to: '/services/consultancy' },
     ],
   },
-  {
-    label: 'Clients',
-    to: '/clients',
-    dropdown: [
-      { label: 'All Clients', to: '/clients' },
-      { label: 'Government Institutions', to: '/clients/government' },
-      { label: 'International Organizations', to: '/clients/international' },
-      { label: 'NGOs & Development Partners', to: '/clients/ngos' },
-      { label: 'Private Sector', to: '/clients/private' },
-    ],
-  },
+  { label: 'Clients', to: '/clients' },
   {
     label: 'Careers',
     to: '/careers',
