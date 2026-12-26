@@ -1,8 +1,211 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import SectionHeading from '@/components/SectionHeading'
-import { team } from '@/data/company'
+
+interface TeamMember {
+  name: string
+  position: string
+  degree: string
+  university: string
+  since: string
+  photo?: string
+}
+
+const ceo: TeamMember = {
+  name: 'Omar Abdi Arab',
+  position: 'Managing Director',
+  degree: 'Master of Science in Civil Engineering',
+  university: 'Universiti Tun Hussein Onn Malaysia (UTHM)',
+  since: '2021',
+  photo: '/images/team/omar-arab.jpeg',
+}
+
+const teamMembers: TeamMember[] = [
+  {
+    name: 'Abdullahi Ahmed Barrow',
+    position: 'Operations Manager & Structural Engineering Specialist',
+    degree: 'Master of Science in Structural Engineering',
+    university: 'Ondokuz Mayis University, Turkey',
+    since: '2018',
+  },
+  {
+    name: 'Mikail Yusuf Ali',
+    position: 'Head of Engineering, Design & Construction',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Benadir University',
+    since: '2018',
+  },
+  {
+    name: 'Fatima Abdulkadir Yusuf',
+    position: 'Head of ICT Department',
+    degree: 'Bachelor of Science in Information Technology',
+    university: 'SIMAD University',
+    since: '2023',
+    photo: '/images/team/fatima.png',
+  },
+  {
+    name: 'Wardhere Abdulkadir',
+    position: 'Construction Engineer',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Jazeera University',
+    since: '2018',
+    photo: '/images/team/wardhere.jpeg',
+  },
+  {
+    name: 'Abdulkadir Ahmed Mohamud',
+    position: 'Construction Engineer',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Aden Adde International University',
+    since: '2022',
+    photo: '/images/team/daadir.png',
+  },
+  {
+    name: 'Fowzia',
+    position: 'Construction Engineer',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Aden Adde International University',
+    since: '2022',
+    photo: '/images/team/fowzia.jpeg',
+  },
+  {
+    name: 'Safa Hussein Hassan',
+    position: 'Architectural Design Engineer',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Jamhuriya University of Science and Technology',
+    since: '2023',
+    photo: '/images/team/safa.jpeg',
+  },
+  {
+    name: 'Mohamed Abdi Ahmed',
+    position: 'Civil Site Engineer',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Benadir University',
+    since: '2023',
+    photo: '/images/team/mohamed-abdi.png',
+  },
+  {
+    name: 'Abdihamid Mohamed',
+    position: 'Resident Engineer',
+    degree: 'Master of Science in Civil Engineering',
+    university: 'Near East University, Cyprus',
+    since: '2024',
+    photo: '/images/team/abdihamid.png',
+  },
+  {
+    name: 'Naaif Yusuf',
+    position: 'Infrastructure Engineer',
+    degree: 'Master of Science in Civil Engineering',
+    university: 'Near East University, Cyprus',
+    since: '2024',
+    photo: '/images/team/naasir.png',
+  },
+  {
+    name: 'Faiza Ahmed Mohamed',
+    position: 'Architectural Design Engineer',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Jamhuriya University of Science and Technology',
+    since: '2024',
+    photo: '/images/team/faizo.jpeg',
+  },
+  {
+    name: 'Sara Jama',
+    position: 'Construction Planning Engineer',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Jazeera University',
+    since: '2024',
+    photo: '/images/team/sara.jpeg',
+  },
+  {
+    name: 'Fartun Afrah Ali',
+    position: 'Finance Officer',
+    degree: 'Bachelor of Science in Auditing',
+    university: 'SIMAD University',
+    since: '2025',
+    photo: '/images/team/fartuun.jpeg',
+  },
+  {
+    name: 'Mohamed Ahmed Abdi',
+    position: 'Procurement Officer',
+    degree: 'Bachelor of Science in Procurement and Logistics',
+    university: 'SIMAD University',
+    since: '2025',
+    photo: '/images/team/mohamed-khadar.jpeg',
+  },
+  {
+    name: 'Ahmed Beder',
+    position: 'Team Member',
+    degree: '',
+    university: '',
+    since: '',
+  },
+]
+
+function getInitials(name: string) {
+  return name
+    .split(' ')
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase()
+}
+
+const cardVariant = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay: i * 0.08 },
+  }),
+}
+
+function MemberCard({ member, index, large }: { member: TeamMember; index: number; large?: boolean }) {
+  return (
+    <motion.div
+      custom={index}
+      variants={cardVariant}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className={`group relative overflow-hidden rounded-2xl border border-black/5 bg-white text-center transition-all duration-300 hover:border-brand-indigo/15 hover:shadow-xl hover:shadow-brand-indigo/10 hover:-translate-y-1 ${
+        large ? 'mx-auto max-w-sm' : ''
+      }`}
+    >
+      <div className={`relative overflow-hidden bg-gradient-to-br from-brand-indigo-50 to-brand-cyan-50/30 ${large ? 'h-72' : 'h-56'}`}>
+        {member.photo ? (
+          <img
+            src={member.photo}
+            alt={member.name}
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center">
+            <span className={`font-display font-bold text-brand-indigo/30 ${large ? 'text-7xl' : 'text-5xl'}`}>
+              {getInitials(member.name)}
+            </span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      </div>
+
+      <div className="p-5">
+        <h3 className="font-display text-lg font-bold text-brand-indigo">{member.name}</h3>
+        <p className="mt-1 text-sm font-semibold text-ink">{member.position}</p>
+        {member.degree && (
+          <p className="mt-2 text-xs text-ink-muted">{member.degree}</p>
+        )}
+        {member.university && (
+          <p className="text-xs text-ink-muted">{member.university}</p>
+        )}
+        {member.since && (
+          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-indigo-50 px-3 py-1 text-[11px] font-bold text-brand-indigo">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
+            Joined SOMCES Since {member.since}
+          </div>
+        )}
+      </div>
+    </motion.div>
+  )
+}
 
 function PageHero() {
   return (
@@ -31,8 +234,8 @@ function PageHero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="heading-xl mt-5 text-white"
           >
-            Thirteen disciplines.{' '}
-            <span className="text-brand-cyan">One accountable team.</span>
+            Senior engineers{' '}
+            <span className="text-brand-cyan">leading every project</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
@@ -40,8 +243,7 @@ function PageHero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mx-auto mt-6 max-w-2xl text-lg text-white/70"
           >
-            A lean, technically-led organizational structure that keeps senior engineers directly
-            engaged in design quality and project supervision.
+            Each team member brings a decade of professional experience to every assignment.
           </motion.p>
         </div>
       </div>
@@ -49,61 +251,47 @@ function PageHero() {
   )
 }
 
-function TeamGrid() {
+function TeamSection() {
+  const rows: TeamMember[][] = []
+  for (let i = 0; i < teamMembers.length; i += 3) {
+    rows.push(teamMembers.slice(i, i + 3))
+  }
+
   return (
     <section className="relative bg-surface-alt py-10 sm:py-14">
       <div className="pointer-events-none absolute inset-0 dot-pattern opacity-30" />
       <div className="container-x relative">
-        <div className="text-center">
-          <SectionHeading
-            align="center"
-            kicker="Meet the Experts"
-            title={<>Senior engineers <span className="text-gradient">leading every project</span></>}
-            subtitle="Each team member brings over a decade of professional experience to every assignment."
-          />
-        </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {team.map((t, i) => (
-            <motion.div
-              key={t.role}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="group flex items-start gap-4 rounded-2xl border border-black/5 bg-white p-5 transition-all duration-300 hover:border-brand-indigo/15 hover:shadow-soft hover:-translate-y-1 card-glow"
-            >
-              <motion.div
-                whileInView={{ scale: [0.7, 1.05, 1] }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.05 + 0.1 }}
-                className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-indigo text-white font-display font-bold transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand-indigo/25"
-              >
-                {t.role
-                  .split(/[^A-Za-z]/)
-                  .filter(Boolean)
-                  .slice(0, 2)
-                  .map((w) => w[0])
-                  .join('')
-                  .toUpperCase()}
-              </motion.div>
-              <div>
-                <div className="font-display text-base font-bold text-ink">{t.role}</div>
-                <div className="mt-0.5 text-sm text-ink-muted">{t.focus}</div>
-                <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand-indigo-50 px-2 py-0.5 text-[11px] font-bold text-brand-indigo">
-                  <span className="h-1 w-1 rounded-full bg-brand-indigo" />
-                  {t.years}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+        {/* CEO — centered */}
+        <div className="mb-10 text-center">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-indigo"
+          >
+            Chief Executive Officer
+          </motion.p>
+          <div className="mx-auto max-w-xs">
+            <MemberCard member={ceo} index={0} large />
+          </div>
         </div>
 
+        {/* Team rows of 3 */}
+        {rows.map((row, ri) => (
+          <div key={ri} className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {row.map((member, mi) => (
+              <MemberCard key={member.name} member={member} index={ri * 3 + mi + 1} />
+            ))}
+          </div>
+        ))}
+
+        {/* CTA */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative mt-10 overflow-hidden rounded-3xl bg-brand-indigo p-10 text-white sm:p-14"
+          className="relative mt-14 overflow-hidden rounded-3xl bg-brand-indigo p-10 text-white sm:p-14"
         >
           <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-brand-cyan/[0.08] blur-3xl" />
           <div className="pointer-events-none absolute -left-10 -bottom-10 h-40 w-40 rounded-full bg-white/[0.04] blur-2xl" />
@@ -137,7 +325,7 @@ export default function AboutTeam() {
   return (
     <>
       <PageHero />
-      <TeamGrid />
+      <TeamSection />
     </>
   )
 }
