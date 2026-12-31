@@ -168,7 +168,7 @@ function MemberCard({ member, index, large }: { member: TeamMember; index: numbe
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      className={`group relative overflow-hidden rounded-2xl border border-black/5 bg-white text-center transition-all duration-300 hover:border-brand-indigo/15 hover:shadow-xl hover:shadow-brand-indigo/10 hover:-translate-y-1 ${
+      className={`group relative overflow-hidden rounded-2xl bg-white text-center shadow-md transition-all duration-500 hover:shadow-2xl hover:shadow-brand-indigo/20 hover:-translate-y-2 ${
         large ? 'mx-auto max-w-sm' : ''
       }`}
     >
@@ -177,7 +177,7 @@ function MemberCard({ member, index, large }: { member: TeamMember; index: numbe
           <img
             src={member.photo}
             alt={member.name}
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
@@ -186,21 +186,23 @@ function MemberCard({ member, index, large }: { member: TeamMember; index: numbe
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-indigo/60 via-brand-indigo/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <div className="absolute bottom-0 left-0 right-0 translate-y-full p-4 text-white transition-transform duration-500 group-hover:translate-y-0">
+          {member.degree && (
+            <p className="text-xs font-medium leading-relaxed">{member.degree}</p>
+          )}
+          {member.university && (
+            <p className="mt-0.5 text-[11px] text-white/80">{member.university}</p>
+          )}
+        </div>
       </div>
 
-      <div className="p-5">
-        <h3 className="font-display text-lg font-bold text-brand-indigo">{member.name}</h3>
-        <p className="mt-1 text-sm font-semibold text-ink">{member.position}</p>
-        {member.degree && (
-          <p className="mt-2 text-xs text-ink-muted">{member.degree}</p>
-        )}
-        {member.university && (
-          <p className="text-xs text-ink-muted">{member.university}</p>
-        )}
+      <div className="relative overflow-hidden p-5 transition-colors duration-500 group-hover:bg-brand-indigo">
+        <h3 className="font-display text-lg font-bold text-brand-indigo transition-colors duration-500 group-hover:text-white">{member.name}</h3>
+        <p className="mt-1 text-sm font-semibold text-ink transition-colors duration-500 group-hover:text-white/90">{member.position}</p>
         {member.since && (
-          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-indigo-50 px-3 py-1 text-[11px] font-bold text-brand-indigo">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
+          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-indigo-50 px-3 py-1 text-[11px] font-bold text-brand-indigo transition-all duration-500 group-hover:bg-white/20 group-hover:text-white">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan transition-colors duration-500 group-hover:bg-brand-cyan" />
             Joined SOMCES Since {member.since}
           </div>
         )}
