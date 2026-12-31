@@ -27,6 +27,7 @@ const teamMembers: TeamMember[] = [
     degree: 'Master of Science in Structural Engineering',
     university: 'Ondokuz Mayis University, Turkey',
     since: '2018',
+    photo: '/images/team/barrow.jpeg',
   },
   {
     name: 'Mikail Yusuf Ali',
@@ -132,11 +133,12 @@ const teamMembers: TeamMember[] = [
     photo: '/images/team/mohamed-khadar.jpeg',
   },
   {
-    name: 'Ahmed Beder',
-    position: 'Team Member',
-    degree: '',
-    university: '',
-    since: '',
+    name: 'Ahmed Abdullahi Osman',
+    position: 'Construction Engineer',
+    degree: 'Bachelor of Science in Civil Engineering',
+    university: 'Mogadishu University',
+    since: '2022',
+    photo: '/images/team/ahmed-beder.jpeg',
   },
 ]
 
@@ -170,7 +172,7 @@ function MemberCard({ member, index, large }: { member: TeamMember; index: numbe
         large ? 'mx-auto max-w-sm' : ''
       }`}
     >
-      <div className={`relative overflow-hidden bg-gradient-to-br from-brand-indigo-50 to-brand-cyan-50/30 ${large ? 'h-72' : 'h-56'}`}>
+      <div className={`relative overflow-hidden bg-gradient-to-br from-brand-indigo-50 to-brand-cyan-50/30 ${large ? 'aspect-[3/4]' : 'aspect-[3/4]'}`}>
         {member.photo ? (
           <img
             src={member.photo}
